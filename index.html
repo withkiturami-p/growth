@@ -3297,6 +3297,17 @@ header{padding-bottom:12px!important}
 .cpx .tfoot.cpfoot{position:relative;min-height:20px}
 .cpx .tfoot.cpfoot>span{visibility:hidden}
 .cpx .tfoot .cpq{position:absolute;top:50%;font-style:normal;font-size:12px!important;font-weight:600;color:var(--mute);opacity:1;white-space:nowrap;letter-spacing:-.01em}
+/* 18차 : 말풍선 — 군말 빼고 글씨 키움 */
+.cpx .cptip{font-size:14px;padding:9px 13px;min-width:170px;max-width:260px}
+.cpx .cptip .cph{margin-bottom:5px}
+.cpx .cptip .cph span{font-size:13.5px}
+.cpx .cptip .cph b{font-size:18px}
+.cpx .cptip .cpr{font-size:14.5px;align-items:center;line-height:1.6}
+.cpx .cptip .cpr span{color:var(--body);display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.cpx .cptip .cpr b{font-size:15px}
+.cpx .cptip .cpd{display:inline-block;width:8px;height:8px;border-radius:50%}
+.cpx .cptip .cpd.pin{background:var(--ci-or)}
+.cpx .cptip .cpd.now{background:var(--ci-bl)}
 </style>
 </head>
 <body>
@@ -4432,7 +4443,7 @@ var MON0 = (function(){                        /* 이번 주 월요일 00:00 (UT
 })();
 function thisWeek(a){ return new Date(a.date + "T12:00:00Z") >= MON0; }
 
-var SOCW = ARTS.filter(function(a){ return eligible(a) && isSoc(a); });
+var SOCW = ARTS.filter(isSoc);   /* 2026-12-04 : 사회공헌 기사는 사람이 골라 넣은 것이라 모두 센다 (제목 주체 규칙은 주간 성장에만) */
 var SOC_W = SOCW.filter(thisWeek);             /* 이번 주 */
 var SOCA = { wk: SOC_W.length > 0,
              list: (SOC_W.length ? SOC_W : SOCW.filter(function(a){ return weeksAgo(a.date) <= 4; })) };
@@ -5733,6 +5744,7 @@ function chartPlus(root){
     var bv = sv.getAttribute("data-bv") != null ? +sv.getAttribute("data-bv") : P[n-1].v;
     var bl = sv.getAttribute("data-bl") || P[n-1].l;
     var bf = sv.getAttribute("data-bf") || P[n-1].f;
+    var bym = sv.getAttribute("data-bym") || P[n-1].l;          /* '현재'를 가리키는 날짜 (당월 26.12 · 없으면 끝점) */
     /* ③ 현재 수준 점선 */
     var by = Yv(bv);
     if(by >= T - 8 && by <= base + 2){
@@ -5766,10 +5778,12 @@ function chartPlus(root){
     function show(i){
       CUR = i; var p = P[i], r = sv.getBoundingClientRect(), hr = host.getBoundingClientRect();
       var h = '<div class="cph"><span>' + esc(p.l) + (/^\d\d\.\d\d$/.test(p.l) && !/일 추이/.test(sv.getAttribute("aria-label") || "") ? ' 월평균' : '') + '</span><b>' + esc(p.f) + '</b></div>';
-      if(PIN >= 0 && PIN !== i) h += row("기준 " + esc(P[PIN].l) + " → 이 시점", cpPct(P[PIN].v, p.v));
-      h += row("이 시점 → 현재", cpPct(p.v, bv));
-      h += '<div class="cpb">현재 = ' + esc(bl) + ' ' + esc(bf) + '</div>';
-      if(PIN === i) h += '<div class="cpm">기준 시점 · 다시 누르면 해제</div>';
+      /* 18차 : 'A → B  ±%' 두 줄만. 고정한 시점(주황 점)과는 앞뒤 날짜 순으로, 현재(파란 점)와는 이 시점 → 현재 */
+      if(PIN >= 0 && PIN !== i){
+        var a0 = PIN < i ? P[PIN] : p, a1 = PIN < i ? p : P[PIN];
+        h += row('<i class="cpd pin"></i>' + esc(a0.l) + ' → ' + esc(a1.l), cpPct(a0.v, a1.v));
+      }
+      h += row('<i class="cpd now"></i>' + esc(p.l) + ' → ' + esc(bym), cpPct(p.v, bv));
       tip.innerHTML = h; tip.hidden = false;
       var px = r.left - hr.left + p.x / W * r.width, py = r.top - hr.top + p.y / vb.height * r.height;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -5819,7 +5833,7 @@ function cpBase(c, YR, sym){
   ["fx", "mat", "oil"].forEach(function(k){ (MARKET[k] || []).forEach(function(x){ if(x.nm === c.nm) r = x; }); });
   if(!r || r.month == null) return "";
   var d = NDEC(r.month, r.dec, r.unit), dt = (r.date || "").slice(5).replace("-", ".");
-  return ' data-bv="' + r.month + '" data-bl="당월평균' + (dt ? '(' + dt + '까지)' : '') + '" data-bf="'
+  return ' data-bym="' + (r.ym || "").slice(2).replace("-", ".") + '" data-bv="' + r.month + '" data-bl="당월평균' + (dt ? '(' + dt + '까지)' : '') + '" data-bf="'
     + esc(sym + r.month.toLocaleString("ko-KR", {minimumFractionDigits: d, maximumFractionDigits: d})) + '"';
 }
 
