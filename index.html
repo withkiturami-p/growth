@@ -3328,6 +3328,45 @@ header{padding-bottom:12px!important}
 @keyframes zIn{from{opacity:.25}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#map svg.zin .zg{animation:none}}
 
+/* 기사 카드 (2026-12-04) — 분류 색 띠 · 분류 칩 왼쪽 / 날짜 오른쪽 · 제목 3줄 · 매체 줄 정리 */
+#feed .card{--cc:#7A8797;position:relative;overflow:hidden;border:1px solid var(--line2)!important;border-radius:14px!important;
+  background:var(--card)!important;box-shadow:0 1px 2px rgba(15,40,70,.05);padding:14px 16px 12px 20px!important;
+  transition:box-shadow .16s,border-color .16s,transform .16s}
+#feed .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc);opacity:.9}
+#feed .card:hover{border-color:color-mix(in srgb,var(--cc) 40%,var(--line2))!important;box-shadow:0 8px 20px -10px rgba(15,40,70,.25);transform:translateY(-1px)}
+#feed .card[data-cat="사회공헌"]{--cc:#3E9A7A}
+#feed .card[data-cat="수상·인증"]{--cc:var(--ci-or)}
+#feed .card[data-cat="기술·신제품"]{--cc:#2A8FB8}
+#feed .card[data-cat="실적·경영"]{--cc:var(--ci-bl)}
+#feed .card[data-cat="산업·업계"]{--cc:#5A7A99}
+#feed .card[data-cat="환율"]{--cc:#0B5A9C}
+#feed .card[data-cat="원자재 시세"]{--cc:#8A6D4B}
+#feed .card[data-cat="기타"]{--cc:#9AA5B1}
+#feed .card .imeta{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px!important;font-size:12.5px!important;margin:0 0 8px!important}
+#feed .card .imeta .chip.c{order:-2;border:0!important;background:color-mix(in srgb,var(--cc) 12%,var(--card))!important;
+  color:color-mix(in srgb,var(--cc) 85%,#000)!important;font-weight:700;font-size:12px!important;padding:3px 9px!important;border-radius:999px}
+#feed .card .imeta .chip.off{order:-1}
+#feed .card .imeta .num:first-child{order:9;margin-left:auto;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+#feed .card .imeta .num:not(:first-child){order:1;font-size:11.5px;color:var(--mute)}
+#feed .card h3{margin:0!important;font-size:clamp(15px,1.15vw,16.5px)!important;line-height:1.45!important;font-weight:750!important;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+#feed .card h3 a{color:var(--ink)!important}
+#feed .card h3 a:hover{color:color-mix(in srgb,var(--cc) 80%,#000)!important}
+#feed .card .ifoot{border-top:1px dashed var(--line2)!important;margin-top:auto!important;padding-top:9px!important}
+#feed .card .ifoot .pr{font-size:12.5px!important;color:var(--mute)!important;display:inline-flex;align-items:center;gap:6px}
+#feed .card .ifoot .pr::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cc);opacity:.6}
+#feed{gap:12px!important}
+#feed .card .imeta{flex-wrap:nowrap!important}
+#feed .card .imeta .num:first-child{white-space:nowrap}
+#feed .card .ifoot .cvn{margin-left:auto;font-size:12px;font-weight:700;color:color-mix(in srgb,var(--cc) 80%,#000);
+  background:color-mix(in srgb,var(--cc) 9%,var(--card));border-radius:999px;padding:2px 9px;white-space:nowrap}
+/* 매체 · 보도 수 · 지도에서 보기 — 한 줄 고정 (매체 이름이 길면 말줄임) */
+#feed .card .ifoot{flex-wrap:nowrap!important;gap:8px!important}
+#feed .card .ifoot .pr{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+#feed .card .ifoot .pr::before{display:inline-block;margin-right:6px;vertical-align:2px}
+#feed .card .ifoot .cvn{margin-left:0!important;flex:0 0 auto}
+#feed .card .ifoot .mlink{flex:0 0 auto;white-space:nowrap;font-size:12.5px!important;padding:2px 0!important}
+
 /* 사회공헌팀 17차 : 2026년 사회공헌 지표 — 구매팀 카드와 같은 결(주황 계열) */
 .cpx #stats .stat.sst{position:relative;overflow:hidden;isolation:isolate;display:flex!important;flex-direction:column;align-items:center;
   gap:6px;padding:18px 10px 16px!important;border-radius:16px!important;
@@ -4407,7 +4446,7 @@ function elist(){
 /* ── 기사 ─────────────────────────────────────
    기사는 지도의 연도·월 선택과 무관하게 항상 최신순으로 보여준다.
    지도는 5개년을 오가지만 기사는 "지금 무슨 일이 있었나"를 보는 자리다. */
-var cat = "", shownN = 12;   /* 처음 12건만 · [더 보기]로 늘린다 */
+var cat = "수상·인증", shownN = 12;   /* 2026-12-04 : 처음엔 수상·인증 */   /* 처음 12건만 · [더 보기]로 늘린다 */
 var SORTED = ARTS.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
 var REST = SORTED.slice(1);          /* 대표 기사를 뺀 목록 */
 
@@ -4487,13 +4526,13 @@ function artCard(a, big){
   var meta = '<div class="imeta"><span class="num">'+fd(a.date)+'</span>'
     + '<span class="chip c'+(a.cat==="사회공헌"?" soc":"")+'">'+esc(a.cat)+'</span>'
     + (a.official ? '<span class="chip off">공식</span>' : '')
-    + (a.cov > 1 ? '<span class="num">보도 '+a.cov+'건</span>' : '')
     + '</div>';
-  return '<article class="'+(big?"bigart":"card")+(a.cat==="사회공헌"?" soc":"")+'">'
+  return '<article class="'+(big?"bigart":"card")+(a.cat==="사회공헌"?" soc":"")+'" data-cat="'+esc(a.cat)+'">'
     + meta
     + '<h3><a href="'+esc(a.link)+'" target="_blank" rel="noopener">'+esc(a.title)+'</a></h3>'
     /* 목록 카드는 제목으로 읽힌다. 요약을 빼고 제목을 키워 한눈에 훑히게 한다 */
     + '<div class="ifoot"><span class="pr">'+esc(a.press)+'</span>'
+    + (a.cov > 1 ? '<span class="cvn">보도 '+a.cov+'건</span>' : '')
     + (si >= 0 ? '<button class="mlink" data-s="'+si+'">지도에서 보기 →</button>' : '')
     + '</div></article>';
 }
@@ -4630,7 +4669,7 @@ var HERO = GRWA.list.slice();                  /* 아래 기사 목록에서 뺄
 REST = SORTED.slice();
 /* 분류 칩 순서는 건수가 아니라 이 순서로 고정한다 (요청).
    건수 순으로 두면 주마다 칩 자리가 바뀌어 눈이 매번 다시 찾아야 한다 */
-var CATORD = ["사회공헌", "수상·인증", "산업·업계", "실적·경영", "기타"];
+var CATORD = ["사회공헌", "수상·인증", "산업·업계", "실적·경영", "기술·신제품", "기타"];   /* 2026-12-04 */
 var CATS = (function(){
   var m = {};
   REST.forEach(function(a){ m[a.cat] = (m[a.cat] || 0) + 1; });
