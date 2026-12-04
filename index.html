@@ -3308,6 +3308,44 @@ header{padding-bottom:12px!important}
 .cpx .cptip .cpd{display:inline-block;width:8px;height:8px;border-radius:50%}
 .cpx .cptip .cpd.pin{background:var(--ci-or)}
 .cpx .cptip .cpd.now{background:var(--ci-bl)}
+/* 20차 : 기준 칩에 '기준 → 현재' */
+.cpx .cpnote .cpns{margin:0 4px;color:var(--line)}
+.cpx .cpnote .cpnp{font-variant-numeric:tabular-nums;margin-right:2px}
+.cpx .cpnote .cpnp.up{color:#C8382E} .cpx .cpnote .cpnp.dn{color:#1B63B5} .cpx .cpnote .cpnp.eq{color:var(--mute)}
+
+/* ══ 지도 지역 확대 (2026-12-04) ══ */
+#map svg path.prov[data-id]{cursor:zoom-in;transition:fill .15s,opacity .2s}
+#map svg path.prov[data-id]:hover{filter:brightness(.96)}
+#map svg .zg path.prov{vector-effect:non-scaling-stroke}
+#map svg .zg path.prov.zoff{opacity:.42}
+#map svg .zg path.prov.zsel{cursor:default}
+#map svg.zoomed{overflow:hidden!important}
+#map svg .zback{cursor:pointer}
+#map svg .zback rect{fill:var(--card);stroke:var(--line);stroke-width:1;filter:drop-shadow(0 2px 4px rgba(15,40,70,.12))}
+#map svg .zback text{font-size:14px;font-weight:700;fill:var(--body)}
+#map svg .zback:hover rect{stroke:var(--ci-or)}
+#map svg.zin .zg{animation:zIn .32s ease-out}
+@keyframes zIn{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#map svg.zin .zg{animation:none}}
+
+/* 사회공헌팀 17차 : 2026년 사회공헌 지표 — 구매팀 카드와 같은 결(주황 계열) */
+.cpx #stats .stat.sst{position:relative;overflow:hidden;isolation:isolate;display:flex!important;flex-direction:column;align-items:center;
+  gap:6px;padding:18px 10px 16px!important;border-radius:16px!important;
+  border:1px solid color-mix(in srgb,var(--ci-or) 20%,var(--line2))!important;
+  background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--ci-or) 9%,transparent) 0%,transparent 60%),
+             linear-gradient(180deg,var(--card) 0%,color-mix(in srgb,var(--ci-or) 4%,var(--card)) 100%)!important;
+  box-shadow:0 1px 2px rgba(60,30,10,.05),0 10px 26px -12px rgba(200,100,30,.25)!important;transition:box-shadow .18s}
+.cpx #stats .stat.sst::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--ci-or),color-mix(in srgb,var(--ci-or) 35%,transparent))}
+.cpx #stats .stat.sst:hover{box-shadow:0 2px 4px rgba(60,30,10,.06),0 16px 32px -14px rgba(200,100,30,.32)!important}
+.cpx #stats .sico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--ci-or) 13%,var(--card));color:var(--ci-or)}
+.cpx #stats .sico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cpx #stats .stat.sst .sl{order:0;color:var(--body)!important;font-weight:700}
+.cpx #stats .stat.sst .num{line-height:1.05}
+@media (max-width:700px){ .cpx #stats .stat.sst:last-child:nth-child(odd){grid-column:1/-1} }
+.cpx .legacy{border-radius:12px!important;padding:11px 16px!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--ci-or) 9%,var(--card)) 0%,var(--card) 80%)!important}
 </style>
 </head>
 <body>
@@ -3756,6 +3794,17 @@ function sumAmt(arr){
 function sumCnt(arr){
   return arr.reduce(function(a,s){ return a + ((isAgr(s)||isDon(s)) ? 0 : (s.cnt || 0)); }, 0);
 }
+/* 2026년 사회공헌 지표 칸 아이콘 (선 아이콘 · 로고 주황) — 2026-12-04 */
+function SICO(k){
+  var P = {
+    "전달 지역": '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    "장학생":   '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/>',
+    "장학금":   '<ellipse cx="12" cy="7" rx="7" ry="2.8"/><path d="M5 7v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V7M5 12v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/>',
+    "광역시·도": '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
+    "1인 평균": '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>'
+  };
+  return P[k] ? '<span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24">' + P[k] + '</svg></span>' : '';
+}
 function stats(){
   var v = SPOTS.filter(function(s){ return s.yr === FIXY; });
   var sc = v;
@@ -3793,7 +3842,7 @@ function stats(){
     cells.push(["협력사", tot.toLocaleString(), "개사", "", "tl"]);
   }
   $("#stats").innerHTML = cells.map(function(r){
-    return '<div class="stat '+r[4]+'">'
+    return '<div class="stat '+r[4]+' sst">' + SICO(r[0])
       + '<span class="sl">'+r[0]+'</span>'
       + '<b class="num">'+r[1]+(r[2] ? '<em>'+r[2]+'</em>' : '')+'</b>'
       + (r[3] ? '<span class="sn">'+r[3]+'</span>' : '')
@@ -3914,7 +3963,47 @@ function placeSum(){
   tryAt(best[0], best[1]);                    /* 가장 덜 덮는 자리 */
 }
 
+/* ── 지역 확대 상태 · 누르기 연결 (2026-12-04) ── */
+var ZP = "", ZBOX = {};
+var ZNAME = { "seoul": "서울특별시", "incheon": "인천광역시", "gyeonggi": "경기도", "gangwon": "강원도",
+  "north-chungcheong": "충청북도", "south-chungcheong": "충청남도", "sejong": "세종시", "daejeon": "대전광역시",
+  "north-gyeongsang": "경상북도", "daegu": "대구광역시", "south-gyeongsang": "경상남도", "busan": "부산광역시",
+  "ulsan": "울산광역시", "north-jeolla": "전라북도", "south-jeolla": "전라남도", "gwangju": "광주광역시", "jeju": "제주도" };
+function zoomBox(id){                                          /* 시·도 경계 상자 — 숨은 그림판에서 한 번만 잰다 */
+  if(ZBOX[id] || !MAPD.paths[id]) return ZBOX[id];
+  var NS = "http://www.w3.org/2000/svg", t = document.createElementNS(NS, "svg");
+  t.setAttribute("width", "0"); t.setAttribute("height", "0"); t.style.position = "absolute"; t.style.visibility = "hidden";
+  var pa = document.createElementNS(NS, "path"); pa.setAttribute("d", MAPD.paths[id]); t.appendChild(pa);
+  document.body.appendChild(t);
+  try{
+    var b = pa.getBBox(); ZBOX[id] = { x: b.x, y: b.y, w: b.width, h: b.height };
+    if(id === "north-gyeongsang"){ var r = Math.min(b.x + b.width, 398); ZBOX[id].w = r - b.x; }   /* 울릉도 빼고 본토만 맞춘다 */
+  }catch(e){}
+  t.remove();
+  return ZBOX[id];
+}
+function zoomTo(id){
+  ZP = zoomBox(id) ? id : "";
+  map();
+  var sv = document.querySelector("#map svg"); if(sv && ZP){ sv.classList.remove("zin"); void sv.offsetWidth; sv.classList.add("zin"); }
+}
+function zoomWire(){
+  var sv = document.querySelector("#map svg"); if(!sv) return;
+  sv.classList.toggle("zoomed", !!ZP);                           /* 확대한 땅이 지도 칸 밖(연도 단추 위)으로 번지지 않게 */
+  sv.onclick = function(e){
+    if(e.target.closest(".mk")) return;                          /* 핀은 지금처럼 상세 보기 */
+    if(e.target.closest(".zback")){ ZP = ""; map(); return; }
+    var p = e.target.closest("path.prov[data-id]");
+    if(p && p.dataset.id !== ZP){ zoomTo(p.dataset.id); return; }
+    if(!p && ZP){ ZP = ""; map(); }                              /* 바다를 누르면 전국으로 */
+  };
+  var zb = sv.querySelector(".zback");
+  if(zb) zb.onkeydown = function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); ZP = ""; map(); } };
+}
+var ZCUR = null;
 function map(){
+  if(ZP && cur !== ZCUR && SPOTS[cur] && SPOTS[cur].prov !== MAPD.name[ZP]) ZP = "";   /* 확대한 곳 밖을 고르면 전국으로 */
+  ZCUR = cur;
   var v = shown();
   var on = {};
   if(mode !== "p") v.forEach(function(s){ on[s.prov] = 1; });
@@ -3927,6 +4016,15 @@ function map(){
   /* 일반 화면에서는 땅을 26 단위 내려 요약 카드가 울릉도를 덮지 않게 한다.
      크게 보기는 카드를 바깥 HTML 로 쓰므로 내릴 이유가 없다 */
   var VSH = document.body.classList.contains("mopen") ? 0 : 10;
+  /* ── 지역 확대 (2026-12-04) : ZP = 확대한 시·도 id. 땅만 키우고 핀·글씨는 원래 크기 ── */
+  var ZK = 1, ZOX = 0, ZOY = 0, ZB = ZP && ZBOX[ZP];
+  if(ZB){
+    var ZM = 22, ZAW = VW - 2 * ZM, ZAH = 553 - 2 * ZM;
+    ZK = Math.min(ZAW / ZB.w, ZAH / ZB.h, ZP === "seoul" || ZP === "gwangju" || ZP === "daejeon" ? 12 : 7);
+    ZOX = VX + (VW - ZB.w * ZK) / 2 - ZB.x * ZK;
+    ZOY = -10 + (553 - ZB.h * ZK) / 2 - ZB.y * ZK - VSH;
+  }
+  var ZX = function(x){ return x * ZK + ZOX; }, ZY = function(y){ return y * ZK + ZOY; };
   var svg = ['<svg class="kmap' + (year === 0 ? ' dense' : '') + '" viewBox="'
     + VX + ' -10 ' + VW + ' ' + (553 + VSH) + '" role="img"'
     + ' aria-label="장학금 전달 지역 지도. 제주와 독도는 따로 표기">'];
@@ -3934,11 +4032,13 @@ function map(){
   var sumArr = [];                     /* 연도 요약은 내리지 않는다 → 따로 담는다 */
   var prov = function(id, style){
     var kr = MAPD.name[id] || id;
-    return '<path class="prov'+(on[kr]?' on':'')+'" d="'+MAPD.paths[id]+'"'+(style||'')+'>'
+    return '<path class="prov'+(on[kr]?' on':'')+(ZB ? (id === ZP ? ' zsel' : ' zoff') : '')+'" data-id="'+id+'" d="'+MAPD.paths[id]+'"'+(style||'')+'>'
       + '<title>'+kr+(PARTNERS[kr] ? " · 협력사 "+PARTNERS[kr]+"개사" : "")+'</title></path>';
   };
+  if(ZB) svg.push('<g class="zg" transform="translate(' + ZOX.toFixed(2) + ',' + ZOY.toFixed(2) + ') scale(' + ZK.toFixed(4) + ')">');
   Object.keys(MAPD.paths).forEach(function(id){
-    if(id === "jeju") return;                       /* 제주는 아래 인셋에서 그린다 */
+    if(id === "jeju" && ZP !== "jeju") return;
+    if(id !== "jeju" && ZP === "jeju") return;                       /* 제주는 아래 인셋에서 그린다 */
     var kr = MAPD.name[id] || id, style = "";
     if(mode !== "s" && hasP && PARTNERS[kr]){
       var t = 0.14 + 0.62 * (PARTNERS[kr] / pmax);
@@ -3949,22 +4049,23 @@ function map(){
   /* 제주 인셋 : 원본(x 74~151, y 589~630)을 우측 하단 빈 자리로 옮긴다 */
   var JX = 432, JY = 452, JD = { x: 74, y: 589 };
   var jdx = JX - JD.x, jdy = JY - JD.y;
-  svg.push('<g class="jset" transform="translate('+jdx+','+jdy+')">' + prov("jeju") + '</g>');
-  svg.push('<rect class="jbox" x="'+(JX-12)+'" y="'+(JY-12)+'" width="100" height="66" rx="6"></rect>');
-  svg.push('<text class="jlab" x="'+(JX-12)+'" y="'+(JY+68)+'">제주</text>');
+  if(ZB){ svg.push('</g>'); jdx = 0; jdy = 0; }
+  if(!ZB) svg.push('<g class="jset" transform="translate('+jdx+','+jdy+')">' + prov("jeju") + '</g>');
+  if(!ZB) svg.push('<rect class="jbox" x="'+(JX-12)+'" y="'+(JY-12)+'" width="100" height="66" rx="6"></rect>');
+  if(!ZB) svg.push('<text class="jlab" x="'+(JX-12)+'" y="'+(JY+68)+'">제주</text>');
   /* 독도 인셋 — 울릉도(x 512~522, y 128~136) 남동쪽 빈 바다에 놓는다.
      실제 좌표는 x 608 · y 167 로 틀(526) 밖 82 단위 지점이다.
      점선 상자와 이음선으로 '따로 표기' 임을 밝힌다. 서도(큰 섬)·동도 두 개 */
   /* 울릉도 : 경상북도 path 안에 있어 이름·툴팁이 없었다.
      투명한 원을 얹어 제 이름을 갖게 하고, 왼쪽에 이름표를 단다 */
-  svg.push('<g class="iset">'
+  if(!ZB) svg.push('<g class="iset">'
     + '<circle class="ihit" cx="518" cy="132" r="10">'
     +   '<title>울릉도 · 경상북도 울릉군</title></circle>'
     + '<text class="ilab" x="506" y="136" text-anchor="end">울릉도</text>'
     + '</g>');
   /* 독도 : 울릉도 동남동. 서도(큰 섬) · 동도 · 부속 암초.
      이름표는 붙이지 않고(지도가 좁아진다) 마우스를 올리면 이름이 나온다 */
-  svg.push('<g class="iset dset">'
+  if(!ZB) svg.push('<g class="iset dset">'
     + '<path class="prov drock" d="M528 147'
       + 'c1.7-1.8 4.2-1.6 5.3.3 1.1 1.8.2 4.1-1.7 4.8-2.1.8-4.3-.5-4.7-2.2'
       + '-.3-1.1 0-2.1 1.1-2.9Z"></path>'
@@ -3993,10 +4094,12 @@ function map(){
      자리는 x 382~532 · y -6~136 — 경북 path 가 y 127 부터라 4행까지만 넣는다 */
   if(mode !== "p"){
     var mo = META[String(year)] || {};
-    var sc2 = sumCnt(v), sa2 = sumAmt(v);
+    var vz = ZB ? v.filter(function(s){ return s.prov === MAPD.name[ZP]; }) : v;
+    var sc2 = sumCnt(vz), sa2 = sumAmt(vz);
     var ttl = (year === 0) ? "2022 ~ 2026" : (year + "년" + (month ? " " + (+month) + "월" : ""));
-    var rows = [["확인 기록", v.length + "곳"]];
-    if(year !== 0 && !month){
+    if(ZB) ttl = (year === 0 ? "전체" : ttl) + " · " + (ZNAME[ZP] || MAPD.name[ZP]);
+    var rows = [[ZB ? "전달 지역" : "확인 기록", vz.length + "곳"]];
+    if(year !== 0 && !month && !ZB){
       var of = mo.official ? mo : (mo.h1 || null);           /* 2026 은 상반기 공식만 있다 */
       if(of && of.official)
         /* 공식 수치는 라벨+값이 한 줄에 안 들어가므로 한 줄 전체를 쓴다 */
@@ -4080,8 +4183,9 @@ function map(){
       rad[i] = (all ? RU * 0.72 : RU) * (i === cur ? (curN > 1 ? 1.5 : 1.75) : 1);
       /* 제주 표식은 인셋으로 평행이동 */
       var jj = (s.prov === "제주");
-      px[i] = s.x + (jj ? jdx : 0);
-      py[i] = s.y + (jj ? jdy : 0);
+      px[i] = ZX(s.x + (jj ? jdx : 0));
+      if(ZB && ZP === "north-gyeongsang" && s.x > 480) px[i] = Math.min(px[i], VX + VW - 60);   /* 울릉군 : 화면 오른쪽 바다에 붙여 보이게 */
+      py[i] = ZY(s.y + (jj ? jdy : 0));
     });
     {
       Object.keys(grp).forEach(function(k){
@@ -4094,8 +4198,8 @@ function map(){
           /* 제주 표식이 겹쳐 흩어질 때도 인셋 이동을 적용한다 — 안 하면 본토 밖
              원래 제주 좌표(좌측 하단)에 그대로 남아 떨어져 보인다 (요청 2026-09-17) */
           var jj2 = (SPOTS[i].prov === "제주");
-          px[i] = SPOTS[i].x + (jj2 ? jdx : 0) + Math.cos(t)*R;
-          py[i] = SPOTS[i].y + (jj2 ? jdy : 0) + Math.sin(t)*R;
+          px[i] = ZX(SPOTS[i].x + (jj2 ? jdx : 0)) + Math.cos(t)*R;
+          py[i] = ZY(SPOTS[i].y + (jj2 ? jdy : 0)) + Math.sin(t)*R;
         });
       });
     }
@@ -4167,7 +4271,10 @@ function map(){
   svg.push('</g>');                    /* 내려간 땅 묶음 닫기 */
   sumArr.forEach(function(s){ svg.push(s); });   /* 요약 카드는 제자리(맨 위) */
   svg.push('</svg>');
+  if(ZB) svg.splice(svg.length - 1, 0, '<g class="zback" role="button" tabindex="0" aria-label="전국 지도로 돌아가기">'
+    + '<rect x="4" y="-6" width="112" height="30" rx="15"></rect><text x="60" y="14" text-anchor="middle">◀ 전국 보기</text></g>');
   $("#map").innerHTML = svg.join("");
+  zoomWire();
   msumHtml();                                   /* 크게 보기용 바깥 카드 갱신 */
   segScroll();                                  /* 좁은 화면 : 고른 칸을 띠 안으로 */
   Array.prototype.forEach.call(document.querySelectorAll(".mk"), function(g){
@@ -4293,7 +4400,7 @@ function elist(){
                               : (s.amt/10000000).toFixed(s.amt%10000000?1:0)+"천만")) + '</span></button>';
   }).join("");
   Array.prototype.forEach.call($("#elist").querySelectorAll(".erow"), function(b){
-    b.onclick = function(){ cur = +b.dataset.i; render(); };
+    b.onclick = function(){ cur = +b.dataset.i; ZCUR = null; render(); };
   });
 }
 
@@ -4368,7 +4475,7 @@ function spotOf(a){
 
 function goSpot(i){
   if(i < 0) return;
-  year = SPOTS[i].yr; month = ""; cur = i;
+  year = SPOTS[i].yr; month = ""; cur = i; ZCUR = null;
   render();
   var g = document.querySelector('.mk[data-i="'+i+'"]');
   if(g){ g.classList.add("pulse"); setTimeout(function(){ g.classList.remove("pulse"); }, 1600); }
@@ -5769,7 +5876,8 @@ function chartPlus(root){
     var note = document.createElement("div"); note.className = "cpnote";
     note.hidden = true;                                   /* 14차 : 안내 문구는 없앴다 — 고정했을 때만 그래프 위에 띄운다 */
     note.innerHTML = '<span class="cpn0" hidden></span>'
-      + '<span class="cpn1"><i></i><b class="cpnl"></b> 기준 <button type="button" class="cpx0" aria-label="기준 해제">✕</button></span>';
+      + '<span class="cpn1"><i></i><b class="cpnl"></b> 기준<span class="cpns">·</span>현재 <b class="cpnp"></b>'
+      + '<button type="button" class="cpx0" aria-label="기준 해제">✕</button></span>';
     host.appendChild(note);
     var PIN = -1, CUR = -1;
     var near = function(cx){ var r = sv.getBoundingClientRect(), vx = (cx - r.left) / r.width * W, bi = 0, bd = 1e9;
@@ -5778,12 +5886,14 @@ function chartPlus(root){
     function show(i){
       CUR = i; var p = P[i], r = sv.getBoundingClientRect(), hr = host.getBoundingClientRect();
       var h = '<div class="cph"><span>' + esc(p.l) + (/^\d\d\.\d\d$/.test(p.l) && !/일 추이/.test(sv.getAttribute("aria-label") || "") ? ' 월평균' : '') + '</span><b>' + esc(p.f) + '</b></div>';
-      /* 18차 : 'A → B  ±%' 두 줄만. 고정한 시점(주황 점)과는 앞뒤 날짜 순으로, 현재(파란 점)와는 이 시점 → 현재 */
+      /* 20차 : 비교는 언제나 한 줄. 기준을 고정했으면 기준 → 이 시점,
+         없으면 이 시점 → 현재. 기준 → 현재는 위쪽 기준 칩에 한 번만 적는다 */
       if(PIN >= 0 && PIN !== i){
-        var a0 = PIN < i ? P[PIN] : p, a1 = PIN < i ? p : P[PIN];
+        var a0 = P[PIN], a1 = p;                                   /* 21차 : 언제나 기준 → 이 시점 (날짜 순서와 무관) */
         h += row('<i class="cpd pin"></i>' + esc(a0.l) + ' → ' + esc(a1.l), cpPct(a0.v, a1.v));
+      } else {
+        h += row('<i class="cpd now"></i>' + esc(p.l) + ' → ' + esc(bym), cpPct(p.v, bv));
       }
-      h += row('<i class="cpd now"></i>' + esc(p.l) + ' → ' + esc(bym), cpPct(p.v, bv));
       tip.innerHTML = h; tip.hidden = false;
       var px = r.left - hr.left + p.x / W * r.width, py = r.top - hr.top + p.y / vb.height * r.height;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -5805,6 +5915,8 @@ function chartPlus(root){
         pin.querySelector("circle").setAttribute("cx", p.x); pin.querySelector("circle").setAttribute("cy", p.y);
         pin.removeAttribute("hidden");
         note.querySelector(".cpnl").textContent = p.l + " " + p.f;
+        var pp = cpPct(p.v, bv), np = note.querySelector(".cpnp");      /* 기준 → 현재 */
+        np.textContent = cpFmtPct(pp); np.className = "cpnp " + cpCls(pp);
         note.style.top = (sv.getBoundingClientRect().top - host.getBoundingClientRect().top - 12) + "px";   /* 숫자 영역과 그래프 사이 구분선 위에 걸친다 */ note.hidden = false;
       }
     }
@@ -5817,7 +5929,8 @@ function chartPlus(root){
     var lastTouch = -1;
     sv.addEventListener("pointerdown", function(e){
       var i = near(e.clientX);
-      if(e.pointerType === "mouse"){ setPin(i); show(i); return; }
+      /* 21차 : 기준이 있으면 다른 점을 눌러도 기준은 그대로 (기준 → 그 점 비교). 기준 점을 다시 누르거나 ✕ 로 해제 */
+      if(e.pointerType === "mouse"){ if(PIN < 0 || PIN === i) setPin(i); show(i); return; }
       if(lastTouch === i && !tip.hidden){ setPin(i); } lastTouch = i; show(i);       /* 손가락 : 같은 점을 한 번 더 누르면 고정 */
     });
     sv.addEventListener("pointerup", function(e){ if(e.pointerType !== "mouse") setTimeout(function(){ if(CUR >= 0 && PIN < 0) hide(); }, 4000); });
