@@ -3385,6 +3385,15 @@ header{padding-bottom:12px!important}
 @media (max-width:700px){ .cpx #stats .stat.sst:last-child:nth-child(odd){grid-column:1/-1} }
 .cpx .legacy{border-radius:12px!important;padding:11px 16px!important;
   background:linear-gradient(90deg,color-mix(in srgb,var(--ci-or) 9%,var(--card)) 0%,var(--card) 80%)!important}
+
+/* 2026-12-04 최종점검 : 태블릿(600~1080px)에서 지표 5칸이 4+1로 떨어지던 것 → 한 줄 5칸 */
+@media (min-width:600px) and (max-width:1080px){
+  #stats{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+  #stats .stat{padding:14px 6px 12px!important;min-width:0}
+  #stats .stat .num{font-size:clamp(21px,3.3vw,30px)!important;white-space:nowrap}
+  #stats .stat .num em{font-size:.5em!important}
+  #stats .stat .sl,#stats .stat .sw{font-size:clamp(10.5px,1.5vw,13px)!important}
+}
 </style>
 </head>
 <body>
