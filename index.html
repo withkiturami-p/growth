@@ -3581,6 +3581,85 @@ header{padding-bottom:12px!important}
 
 .site-p #legacy{display:none!important}
 @media (max-width:700px){ .site-s header{padding-bottom:12px!important} }
+
+.site-p .bars.nbar .seg.cat{background:none!important;border:0!important;padding:2px 0 0!important;gap:7px!important;box-shadow:none!important}
+.site-p .bars.nbar .seg.cat button{--cc:#2B4A6B;position:relative;display:flex!important;align-items:center;justify-content:center;gap:6px;
+  background:var(--card)!important;color:var(--body)!important;font-weight:650;border-radius:11px!important;
+  border:1px solid color-mix(in srgb,var(--cc) 22%,var(--line2))!important;padding:8px 6px!important;
+  box-shadow:0 1px 2px rgba(15,40,70,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+.site-p .bars.nbar .seg.cat button::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.site-p .bars.nbar .seg.cat button em{font-style:normal;margin-left:0!important;opacity:1!important;font-size:11.5px!important;font-weight:750;
+  padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--cc) 10%,var(--card));color:color-mix(in srgb,var(--cc) 85%,#000)}
+.site-p .bars.nbar .seg.cat button:hover{border-color:color-mix(in srgb,var(--cc) 55%,var(--line2))!important;transform:translateY(-1px);
+  box-shadow:0 6px 14px -8px rgba(15,40,70,.25)}
+.site-p .bars.nbar .seg.cat button[aria-pressed="true"]{background:var(--cc)!important;color:#fff!important;border-color:var(--cc)!important;
+  box-shadow:0 8px 16px -8px color-mix(in srgb,var(--cc) 75%,transparent)!important}
+.site-p .bars.nbar .seg.cat button[aria-pressed="true"]::before{background:#fff}
+.site-p .bars.nbar .seg.cat button[aria-pressed="true"] em{background:rgba(255,255,255,.22);color:#fff}
+.site-p .bars.nbar .seg.cat button[data-c="수상·인증"]{--cc:var(--ci-or)}
+.site-p .bars.nbar .seg.cat button[data-c="산업·업계"]{--cc:#5A7A99}
+.site-p .bars.nbar .seg.cat button[data-c="실적·경영"]{--cc:var(--ci-bl)}
+.site-p .bars.nbar .seg.cat button[data-c="기술·신제품"]{--cc:#2A8FB8}
+.site-p .bars.nbar .seg.cat button[data-c="기타"]{--cc:#8A96A3}
+.site-p .bars.nbar .seg.cat button[data-c="환율"]{--cc:#0B5A9C}
+.site-p .bars.nbar .seg.cat button[data-c="원자재 시세"]{--cc:#8A6D4B}
+@media (max-width:600px){
+  .site-p .bars.nbar .seg.cat{gap:5px!important}
+  .site-p .bars.nbar .seg.cat button{flex-direction:column;gap:3px;padding:7px 2px 6px!important;border-radius:10px!important}
+  .site-p .bars.nbar .seg.cat button::before{position:absolute;left:6px;top:6px;width:5px;height:5px}
+  .site-p .bars.nbar .seg.cat button em{padding:0 6px;font-size:10.5px!important}
+}
+
+.site-p .gpanel .grep.g30{--cc:var(--ci-bl);position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--cc) 22%,var(--line2))!important;
+  border-left:0!important;border-radius:14px!important;padding:14px 16px 12px 20px!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 6%,var(--card)) 0%,var(--card) 55%)!important;
+  box-shadow:0 1px 2px rgba(15,40,70,.05),0 10px 24px -16px rgba(15,40,70,.28)}
+.site-p .gpanel .grep.g30::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cc)}
+.site-p .gpanel .grep.g30[data-cat="수상·인증"]{--cc:var(--ci-or)}
+.site-p .gpanel .grep.g30[data-cat="기술·신제품"]{--cc:#2A8FB8}
+.site-p .gpanel .grep.g30[data-cat="실적·경영"]{--cc:var(--ci-bl)}
+.site-p .gpanel .grep.g30[data-cat="산업·업계"]{--cc:#5A7A99}
+.site-p .gpanel .grep.g30 .imeta{display:flex;align-items:center;gap:6px;margin:0 0 6px!important}
+.site-p .gpanel .grep.g30 .chip.c{border:0!important;background:color-mix(in srgb,var(--cc) 13%,var(--card))!important;
+  color:color-mix(in srgb,var(--cc) 85%,#000)!important;font-weight:750;font-size:12.5px!important;padding:3px 10px!important;border-radius:999px}
+.site-p .gpanel .grep.g30 .gd{margin-left:auto;color:var(--mute);font-weight:650;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.site-p .gpanel .grep.g30 h3{margin:2px 0 8px!important;font-size:clamp(17px,3.5cqi,20px)!important;line-height:1.35!important;font-weight:800!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+.site-p .gpanel .grep.g30 h3 a{color:var(--ink)!important;text-decoration:none}
+.site-p .gpanel .grep.g30 h3 a:hover{color:color-mix(in srgb,var(--cc) 80%,#000)!important}
+.site-p .gpanel .grep.g30 p.gsum{margin:0!important;padding:10px 12px!important;border-radius:10px;
+  background:color-mix(in srgb,var(--cc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--cc) 14%,var(--line2));
+  color:var(--ink)!important;font-size:clamp(14px,2.8cqi,15.5px)!important;line-height:1.65!important;font-weight:500;word-break:keep-all;
+  display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical;overflow:hidden}
+.site-p .gpanel .grep.g30 .gft{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px}
+.site-p .gpanel .grep.g30 .gft .pr{color:var(--mute);display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-p .gpanel .grep.g30 .gft .pr:empty{display:none}
+.site-p .gpanel .grep.g30 .gft .pr::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--cc);opacity:.7}
+.site-p .gpanel .grep.g30 .gft .cvn{font-weight:750;color:color-mix(in srgb,var(--cc) 85%,#000);background:color-mix(in srgb,var(--cc) 10%,var(--card));
+  border-radius:999px;padding:2px 9px;white-space:nowrap}
+.site-p .gpanel .grep.g30 .gft .gmore{margin-left:auto;font-weight:750;color:color-mix(in srgb,var(--cc) 85%,#000);text-decoration:none;white-space:nowrap}
+.site-p .gpanel .grep.g30 .gft .gmore:hover{text-decoration:underline}
+/* 29차 보정 : 1081~1250px 칸이 좁을 때 글씨·간격 줄이기 */
+@media (min-width:1081px) and (max-width:1250px){
+  .site-p .bars.nbar .seg.cat button{font-size:11.5px!important;gap:4px;padding:8px 3px!important}
+  .site-p .bars.nbar .seg.cat button::before{width:6px;height:6px}
+  .site-p .bars.nbar .seg.cat button em{padding:1px 5px;font-size:10.5px!important}
+}
+/* 29차 보정 : 휴대폰 — 점 대신 칸 위 색 줄 (글자와 겹치지 않게) */
+@media (max-width:600px){
+  .site-p .bars.nbar .seg.cat button::before{display:none}
+  .site-p .bars.nbar .seg.cat button{border-top:3px solid var(--cc)!important}
+}
+
+.site-p figure.tf.cpcard figcaption,.site-p .mcard.cpm .t{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+  column-gap:10px!important;row-gap:1px!important;align-items:center!important;justify-content:start!important}
+.site-p figure.tf.cpcard figcaption .cpic,.site-p .mcard.cpm .t .cpic{grid-row:1 / span 2;width:32px!important;height:32px!important;font-size:13px!important}
+.site-p figure.tf.cpcard figcaption span:not(.cpic),.site-p .mcard.cpm .t .u{grid-column:2;white-space:nowrap;overflow:visible!important;
+  text-overflow:clip!important;font-size:11.5px!important;line-height:1.3;color:var(--mute)!important;margin:0!important}
+.site-p .mcard.cpm .t .n{grid-column:2;line-height:1.25}
+.site-p figure.tf.cpcard figcaption{line-height:1.25}
+.site-p .gpanel .grep.g30 p.gsum{display:block!important;-webkit-line-clamp:unset!important;overflow:visible}
+@media (max-width:600px){ .site-p .gpanel .grep.g30 p.gsum{word-break:normal!important;overflow-wrap:anywhere;font-size:14px!important;line-height:1.6!important} }
 </style>
 </head>
 <body>
@@ -4875,6 +4954,15 @@ var GICO = {
   of: '<svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/></svg>'
 };
 var GSEL = "", GLH = 0;
+/* 30차 : 요약은 문장('…다.') 단위로 끊는다 — 중간에서 잘린 '…' 대신 완결된 1~2문장 (최대 120자 안팎) */
+function SUM2(t){
+  t = String(t || "").trim();
+  var ss = t.match(/[^]*?다\.(?=\s|$)/g);
+  if(!ss) return t;
+  var o = ss[0].trim();
+  if(ss[1] && (o + " " + ss[1].trim()).length <= 120) o += " " + ss[1].trim();
+  return o;
+}
 function heroP(){
   var yr = ASOF.slice(0, 4);
   var Y = ARTS.filter(function(a){ return a.date.slice(0, 4) === yr && !isSoc(a); });
@@ -4905,12 +4993,15 @@ function heroP(){
     + ' <span class="hwin">' + yr + '년 성장 현황</span></div>';
   if(reps.length){
     h += '<div class="gsec"><div class="glab">이번 주 대표 소식</div>' + reps.map(function(rep){
-      return '<div class="grep"><div class="imeta"><span class="num">' + fd(rep.date) + '</span>'
-        + '<span class="chip">' + esc(rep.cat) + '</span>'
+      return '<div class="grep g30" data-cat="' + esc(rep.cat) + '"><div class="imeta">'
+        + '<span class="chip c">' + esc(rep.cat) + '</span>'
         + (rep.official ? '<span class="chip off">공식</span>' : '')
-        + (rep.cov > 1 ? '<span class="num">보도 ' + rep.cov + '건</span>' : '') + '</div>'
-        + '<h3><a href="' + esc(rep.link) + '" target="_blank" rel="noopener">' + esc(rep.title) + '</a></h3>'
-        + (rep.summary ? '<p>' + esc(rep.summary) + '</p>' : '') + '</div>';
+        + '<span class="num gd">' + fd(rep.date) + '</span></div>'
+        + '<h3 title="' + esc(rep.title) + '"><a href="' + esc(rep.link) + '" target="_blank" rel="noopener">' + esc(rep.title) + '</a></h3>'
+        + (rep.summary ? '<p class="gsum">' + esc(SUM2(rep.summary)) + '</p>' : '')
+        + '<div class="gft"><span class="pr">' + esc(rep.press || '') + '</span>'
+        + (rep.cov > 1 ? '<span class="cvn">보도 ' + rep.cov + '건</span>' : '')
+        + '<a class="gmore" href="' + esc(rep.link) + '" target="_blank" rel="noopener">기사 보기 →</a></div></div>';
     }).join("") + '</div>';
   }
   h += '<div class="gsec"><div class="glab">' + yr + '년 성장 지표</div>'
