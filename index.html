@@ -3660,6 +3660,70 @@ header{padding-bottom:12px!important}
 .site-p figure.tf.cpcard figcaption{line-height:1.25}
 .site-p .gpanel .grep.g30 p.gsum{display:block!important;-webkit-line-clamp:unset!important;overflow:visible}
 @media (max-width:600px){ .site-p .gpanel .grep.g30 p.gsum{word-break:normal!important;overflow-wrap:anywhere;font-size:14px!important;line-height:1.6!important} }
+
+.site-s .hrel.h32 .hcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.site-s .hrel.h32 .hcard{--cc:#3E9A7A;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:7px;text-decoration:none;color:inherit;
+  border:1px solid color-mix(in srgb,var(--cc) 22%,var(--line2));border-radius:14px;padding:12px 14px 11px 18px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 6%,var(--card)) 0%,var(--card) 60%);
+  box-shadow:0 1px 2px rgba(15,40,70,.05);transition:box-shadow .16s,transform .16s,border-color .16s}
+.site-s .hrel.h32 .hcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cc)}
+.site-s .hrel.h32 .hcard:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--cc) 45%,var(--line2));box-shadow:0 10px 22px -12px rgba(15,40,70,.3)}
+.site-s .hrel.h32 .hcard[data-tag="학술 지원"]{--cc:#2E6FA8}
+.site-s .hrel.h32 .hcard[data-tag="나눔·봉사"]{--cc:var(--ci-or)}
+.site-s .hrel.h32 .hcm{display:flex;align-items:center;gap:6px}
+.site-s .hrel.h32 .htag{font-size:12px;font-weight:750;padding:2px 9px;border-radius:999px;
+  background:color-mix(in srgb,var(--cc) 13%,var(--card));color:color-mix(in srgb,var(--cc) 85%,#000)}
+.site-s .hrel.h32 .hoff{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--mute)}
+.site-s .hrel.h32 .hd{margin-left:auto;font-size:12.5px;font-weight:650;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.site-s .hrel.h32 .hct{font-size:clamp(15px,1.15vw,16.5px);font-weight:800;line-height:1.4;color:var(--ink);word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.site-s .hrel.h32 .hcard:hover .hct{color:color-mix(in srgb,var(--cc) 80%,#000)}
+.site-s .hrel.h32 .hcs{margin:0;font-size:13.5px;line-height:1.6;color:var(--body);padding:8px 10px;border-radius:9px;
+  background:color-mix(in srgb,var(--cc) 6%,var(--card));border:1px solid color-mix(in srgb,var(--cc) 12%,var(--line2));
+  display:block}
+.site-s .hrel.h32 .hcf{display:flex;align-items:center;gap:7px;margin-top:auto;font-size:12px}
+.site-s .hrel.h32 .hcf .pr{color:var(--mute);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:5px}
+.site-s .hrel.h32 .hcf .pr::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--cc);opacity:.7}
+.site-s .hrel.h32 .hcf .pr:empty{display:none}
+.site-s .hrel.h32 .hcf .cvn{font-weight:750;white-space:nowrap;padding:1px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--cc) 10%,var(--card));color:color-mix(in srgb,var(--cc) 85%,#000)}
+.site-s .hrel.h32 .hcf .go{margin-left:auto;font-weight:750;white-space:nowrap;color:color-mix(in srgb,var(--cc) 85%,#000)}
+@media (max-width:700px){ .site-s .hrel.h32 .hcards{grid-template-columns:1fr} .site-s .hrel.h32 .hcs{word-break:normal;overflow-wrap:anywhere} }
+
+.site-s body .mapbox>.bars.mrow{flex-wrap:nowrap!important;gap:10px}
+.site-s body .mapbox>.bars.mrow>.spacer{display:none!important}
+.site-s body .mapbox #yr,.site-s body .mapbox #yr.sl,.site-s body .mapbox #yr.sr{mask-image:none!important;-webkit-mask-image:none!important;overflow:visible!important}
+.site-s body .mapbox #yr{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));flex:1 1 auto!important;min-width:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:6px!important}
+.site-s body .mapbox #yr button{--yc:var(--ci-or);display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;gap:2px;min-width:0!important;
+  border-radius:11px!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line2)!important;
+  box-shadow:inset 0 3px 0 var(--yc),0 1px 2px rgba(15,40,70,.05)!important;font-weight:800!important;font-size:14.5px!important;
+  line-height:1.2;padding:8px 2px 6px!important;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}
+.site-s body .mapbox #yr button.y1{--yc:var(--y1)} .site-s body .mapbox #yr button.y2{--yc:var(--y2)} .site-s body .mapbox #yr button.y3{--yc:var(--y3)}
+.site-s body .mapbox #yr button.y4{--yc:var(--y4)} .site-s body .mapbox #yr button.y5{--yc:var(--y5)}
+.site-s body .mapbox #yr button em{font-style:normal;margin:0!important;font-size:11.5px!important;font-weight:700;opacity:1!important;color:var(--mute)}
+.site-s body .mapbox #yr button em::after{content:"곳";margin-left:1px;font-weight:600}
+.site-s body .mapbox #yr button:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--yc) 50%,var(--line2))!important;
+  box-shadow:inset 0 3px 0 var(--yc),0 6px 14px -8px rgba(15,40,70,.28)!important}
+.site-s body .mapbox #yr button[aria-pressed="true"]{background:linear-gradient(160deg,var(--ci-or),color-mix(in srgb,var(--ci-or) 78%,#000))!important;
+  color:#fff!important;border-color:var(--ci-or)!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 8px 16px -8px color-mix(in srgb,var(--ci-or) 80%,transparent)!important}
+.site-s body .mapbox #yr button[aria-pressed="true"] em{color:rgba(255,255,255,.9)}
+@media (max-width:600px){
+  .site-s body .mapbox>.bars.mrow{flex-wrap:wrap!important;justify-content:flex-end}
+  .site-s body .mapbox #yr{flex:1 1 100%!important}
+  .site-s body .mapbox #yr{gap:4px!important}
+  .site-s body .mapbox #yr button{font-size:13px!important;padding:7px 1px 5px!important}
+  .site-s body .mapbox #yr button em{font-size:10.5px!important}
+}
+
+.site-p .feedp.eqfix{display:flex!important;flex-direction:column;overflow:hidden}
+.site-p .feedp.eqfix>.bars.nbar{flex:0 0 auto}
+.site-p .feedp.eqfix #feed{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:2px 4px 4px 2px;align-content:start;grid-auto-rows:max-content!important;grid-template-rows:none!important}
+.site-p .feedp.eqfix #more{flex:0 0 auto}
+.site-p figure.tf.cpcard figcaption .cpic,.site-p .mcard.cpm .t .cpic{align-self:center!important;justify-self:start;
+  display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding:0!important}
+.site-p .cpic.sm{font-size:10.5px!important;letter-spacing:-.05em}
 </style>
 </head>
 <body>
@@ -6334,11 +6398,11 @@ function cpBase(c, YR, sym){
 /* ── 13차 (2026-12-04) : 위 시세 카드 다듬기 — 품목 표지 · 전일/전월 대비 알약 · 구분선 ──
    숫자는 시세 카드(MARKET)에 이미 있는 vsDay · vsPrev 를 그대로 쓴다 */
 var CP_SYM = [[/구리/, "Cu"], [/알루미늄/, "Al"], [/니켈/, "Ni"], [/아연/, "Zn"], [/납/, "Pb"], [/주석/, "Sn"], [/은 \(/, "Ag"],
-  [/달러/, "$"], [/유로/, "€"], [/엔/, "¥"], [/위안/, "元"], [/Dubai|WTI|Brent|나프타|유가/i, "oil"]];
+  [/달러/, "$"], [/유로/, "€"], [/엔/, "¥"], [/위안/, "CN¥"], [/Dubai|WTI|Brent|나프타|유가/i, "oil"]];
 function cpSymHTML(nm){
   var sy = "";
   CP_SYM.some(function(r){ if(r[0].test(nm)){ sy = r[1]; return true; } return false; });
-  return '<span class="cpic' + (sy === "oil" ? " oil" : "") + '" aria-hidden="true">'
+  return '<span class="cpic' + (sy === "oil" ? " oil" : "") + (sy.length > 2 && sy !== "oil" ? " sm" : "") + '" aria-hidden="true">'
     + (sy === "oil" ? '<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/></svg>' : esc(sy || nm.slice(0, 1))) + '</span>';
 }
 function cpPill(lbl, v){   /* 전일 · 전월(평균) 대비 알약 */
@@ -6565,25 +6629,18 @@ $("#foot").innerHTML =
 })();
 
 render();
-/* ── 주간 성장 칸 · 업계·시장 동향 칸 높이 맞춤 (2026-12-03) ──
-   처음 한 번은 오른쪽 기사 수를 줄여 왼쪽 높이에 가깝게 하고, 남는 차이는 왼쪽 칸 단락 사이로 나눈다.
-   [더 보기]로 기사를 펼친 뒤에는 높이를 맞추지 않는다(왼쪽 칸이 따라 늘어나지 않게). 좁은 화면(한 열)에서는 끈다.
-   7차 : 분류 칩을 눌러도 처음 줄인 기사 수(EQP_N)로 돌아간다. */
-var EQP_DONE = false, EQP_N = 0;
+/* ── 주간 성장 칸 · 업계·시장 동향 칸 높이 맞춤 (34차 2026-12-08) ──
+   넓은 화면(두 열)에서는 오른쪽 '업계·시장 동향' 칸 높이를 왼쪽 '주간 성장' 칸의 제 높이에 고정한다.
+   분류를 바꿔도 칸 높이는 그대로이고, 기사가 많으면 칸 안에서 스크롤 · 적으면 아래가 빈다.
+   좁은 화면(한 열)에서는 끈다. */
+var EQP_N = 0;
 function eqP(){
   var L = document.querySelector(".gpanel"), Rt = document.querySelector(".feedp");
   if(!L || !Rt) return;
   L.style.minHeight = ""; Rt.style.minHeight = "";
-  if(window.innerWidth <= 1080) return;
-  if(!EQP_DONE){
-    EQP_DONE = true;
-    var guard = 0;
-    while(Rt.offsetHeight > L.offsetHeight + 40 && shownN > 4 && guard++ < 10){ shownN -= 2; feed(); }
-    EQP_N = shownN;
-  }
-  if(EQP_N && shownN > EQP_N) return;
-  var H = Math.max(L.offsetHeight, Rt.offsetHeight);
-  L.style.minHeight = H + "px"; Rt.style.minHeight = H + "px";
+  if(window.innerWidth <= 1080){ Rt.style.height = ""; Rt.classList.remove("eqfix"); return; }
+  var H = L.offsetHeight;
+  Rt.style.height = H + "px"; Rt.classList.add("eqfix");
 }
 window.addEventListener("resize", eqP);
 window.addEventListener("load", eqP);
