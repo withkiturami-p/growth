@@ -6790,5 +6790,30 @@ window.addEventListener("load", eqP);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(eqP);
 document.addEventListener("click", function(){ setTimeout(eqP, 60); });
 </script>
+<style id="jmpcss">
+.site-p .mcard.cpm.jmp{position:relative;outline:4px solid var(--jl);outline-offset:0}
+
+.site-p .mcard.cpm.jmp.jgo{animation:jmpPulse 1.2s ease-in-out 3}
+.mcard.jmp::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--jc);pointer-events:none;z-index:3}
+@keyframes jmpPulse{0%,100%{outline-width:4px;outline-color:var(--jl)}50%{outline-width:10px;outline-color:var(--jg)}}
+.mcard.jmp.up{--jl:rgba(229,72,77,.12);--jc:#E5484D;--jg:rgba(229,72,77,.30)}
+.mcard.jmp.dn{--jl:rgba(47,111,222,.12);--jc:#2F6FDE;--jg:rgba(47,111,222,.30)}
+
+.jbadge{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:18px;white-space:nowrap;vertical-align:middle}
+.jmp.up .jbadge{background:#FDECEC;color:#D93036}
+.jmp.dn .jbadge{background:#E8F0FD;color:#2560C8}
+@media (prefers-reduced-motion:reduce){.site-p .mcard.cpm.jmp.jgo{animation:none}}
+</style>
+<script>
+(function(){function run(){document.querySelectorAll('.mcard').forEach(function(c){
+ var u=(c.querySelector('.t .u')||{}).textContent||'';var th=u.indexOf('KRW')>=0?1:(u.indexOf('/bbl')>=0?4:3);
+ var d=[].slice.call(c.querySelectorAll('.cpchg')).filter(function(s){return /전일/.test(s.textContent)})[0];if(!d)return;
+ var m=d.textContent.match(/([▲▼])\s*([\d.]+)%/);if(!m)return;var v=parseFloat(m[2]);if(v<th)return;
+ var up=m[1]==='▲';c.classList.add('jmp',up?'up':'dn');
+ var n=c.querySelector('.t .n');if(n&&!c.querySelector('.jbadge')){var b=document.createElement('span');b.className='jbadge';b.textContent=(up?'급등 ':'급락 ')+(up?'▲':'▼')+v.toFixed(1)+'%';b.title='전일 대비 '+th+'% 이상 변동';n.appendChild(b)}
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jgo');io.unobserve(e.target)}})},{threshold:0});io.observe(c)}else c.classList.add('jgo');
+})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,50)});else setTimeout(run,50)})();
+</script>
 </body>
 </html>
