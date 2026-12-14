@@ -6938,20 +6938,49 @@ function ax(root){
   var hz=mk("g",{},"cphz");hz.setAttribute("visibility","hidden");
   var hl=mk("line",{x1:L-3}),hr=mk("rect",{rx:4,height:19}),ht=mk("text",{"dominant-baseline":"middle"}),hc=mk("circle",{r:4});
   hz.appendChild(hl);hz.appendChild(hr);hz.appendChild(ht);hz.appendChild(hc);sv.appendChild(hz);
+  /* 13차 : 커서를 대는 동안은 값 표가 왼쪽 칸의 주인 — 겹치는 눈금 숫자는 잠시 숨기고, 최고·최저 글자는 옅게 */
+  var axT=Array.prototype.slice.call(sv.querySelectorAll(".cpax text")), tpT=Array.prototype.slice.call(sv.querySelectorAll("text.tpk"));
+  function calm(on,tb){
+   axT.forEach(function(t){ if(t.style.visibility==="hidden"&&!t.hasAttribute("data-hv")) return;
+     var hit=false; if(on){var bb=t.getBBox(); hit=!(bb.x>tb.x+tb.w+2||bb.x+bb.width<tb.x-2||bb.y>tb.y+tb.h+2||bb.y+bb.height<tb.y-2);}
+     if(hit){t.style.visibility="hidden";t.setAttribute("data-hv","1");} else if(t.hasAttribute("data-hv")){t.style.visibility="";t.removeAttribute("data-hv");} });
+   tpT.forEach(function(t){ t.style.opacity=on?".18":""; });
+   var pl=sv.querySelector(".cpreflb"); if(pl) pl.style.visibility=on?"hidden":"";
+  }
+  /* 값 표가 들어갈 왼쪽 칸 : 카드 안쪽 끝(-여백)부터 점 바로 앞까지 */
+  function minX(){var cd=sv.closest(".mcard,figure")||sv.parentNode, r=sv.getBoundingClientRect(), c=cd.getBoundingClientRect(); return -Math.max(0,(r.left-c.left-3)/(r.width/W));}
   function show(i){var p=P[i];hl.setAttribute("x2",p.x);hl.setAttribute("y1",p.y);hl.setAttribute("y2",p.y);
-   ht.textContent=p.f;var w=p.f.length*7.4+10;var rx=Math.max(1,L-3-w);hr.setAttribute("x",rx);hr.setAttribute("y",p.y-9.5);hr.setAttribute("width",w);
-   ht.setAttribute("x",rx+5);ht.setAttribute("y",p.y+0.5);hc.setAttribute("cx",p.x);hc.setAttribute("cy",p.y);hz.setAttribute("visibility","visible");var pl=sv.querySelector(".cpreflb");if(pl)pl.style.visibility="hidden";}
+   var mx0=minX(), room=Math.min(L-6,p.x-7)-mx0, num=p.f.replace(/^[^0-9\-]+/,""), tries=[[num,12.5],[num,11],[num,10]], w=0;
+   for(var k2=0;k2<tries.length;k2++){ ht.textContent=tries[k2][0]; ht.setAttribute("font-size",tries[k2][1]);
+     w=(ht.getComputedTextLength?ht.getComputedTextLength():tries[k2][0].length*7)+(tries[k2][1]<11?8:10); if(w<=room) break; }
+   var rx=Math.max(mx0,Math.min(L-6,p.x-7)-w);
+   if(rx+w>p.x-5){ ht.textContent=num; ht.setAttribute("font-size",12.5); w=(ht.getComputedTextLength?ht.getComputedTextLength():num.length*7)+10; rx=p.x+8; } /* 맨 앞 점처럼 왼쪽 칸이 모자라면 점 오른쪽에 */ hr.setAttribute("x",rx.toFixed(1));hr.setAttribute("y",p.y-9.5);hr.setAttribute("width",w.toFixed(1));
+   ht.setAttribute("x",(rx+(w-(ht.getComputedTextLength?ht.getComputedTextLength():w-10))/2).toFixed(1));ht.setAttribute("y",p.y+0.5);hl.setAttribute("x1",(rx>p.x?p.x:rx+w).toFixed(1));
+   hc.setAttribute("cx",p.x);hc.setAttribute("cy",p.y);hz.setAttribute("visibility","visible"); calm(true,{x:rx,y:p.y-9.5,w:w,h:19}); CURP=p; CURT={x:rx,y:p.y-9.5,w:w,h:19};}
+  function hideHz(){hz.setAttribute("visibility","hidden"); calm(false,null); CURP=null;}
+  var CURP=null, CURT=null;
   function near(cx){var r=sv.getBoundingClientRect(),vx=(cx-r.left)/r.width*W,bi=0,bd=1e9;P.forEach(function(p,i){var d=Math.abs(p.x-vx);if(d<bd){bd=d;bi=i}});return bi;}
   sv.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"&&e.buttons===0&&e.pressure===0)return;show(near(e.clientX));});
   sv.addEventListener("pointerdown",function(e){show(near(e.clientX));});
-  sv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){hz.setAttribute("visibility","hidden");var pl=sv.querySelector(".cpreflb");if(pl)pl.style.visibility="";}});
+  sv.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse") hideHz();});
+  /* 손가락 : 말풍선이 닫히면(고정 안 했을 때 4초 뒤) 값 표·눈금도 원래대로 */
+  sv.addEventListener("pointerup",function(e){ if(e.pointerType==="mouse")return; setTimeout(function(){var tp=tipEl(); if(!tp||tp.hidden) hideHz();},4300); });
   /* 휴대폰 : 말풍선을 그래프 위 빈 줄(오른쪽 끝)에 붙여 왼쪽 눈금·값 표를 가리지 않게 */
   var tipEl=function(){return sv.parentNode.querySelector(".cptip");};
   var moveTip=function(e){ if(!(e.pointerType==="touch"||window.innerWidth<600))return;
    var tp=tipEl(); if(!tp||tp.hidden)return; var host=sv.parentNode, hr=host.getBoundingClientRect(), r=sv.getBoundingClientRect();
    var nt=host.querySelector(".cpnote"), top=r.top-hr.top-tp.offsetHeight*0.15;
    if(nt&&!nt.hidden) top=Math.max(top, nt.offsetTop+nt.offsetHeight+4);
-   tp.style.left=Math.max(4,host.clientWidth-tp.offsetWidth-4)+"px"; tp.style.top=top+"px"; };
+   var tw=tp.offsetWidth, th=tp.offsetHeight, k=r.width/W;
+   /* 후보 : 위 오른쪽 → 위 왼쪽(눈금 칸 오른쪽) → 아래(날짜 줄 위) — 지금 짚은 점·값 표를 가리지 않는 첫 자리 */
+   var pX=CURP?(r.left-hr.left+CURP.x*k):-999, pY=CURP?(r.top-hr.top+CURP.y*k):-999;
+   var lx=r.left-hr.left+L*k+2, rxx=host.clientWidth-tw-4, mxx=(lx+rxx)/2, bt=r.top-hr.top+base*k-th-6;
+   var cand=[[rxx,top],[lx,top],[mxx,top],[rxx,bt],[lx,bt],[mxx,bt]];
+   var tR=CURT?{l:r.left-hr.left+CURT.x*k,t:r.top-hr.top+CURT.y*k,r:r.left-hr.left+(CURT.x+CURT.w)*k,b:r.top-hr.top+(CURT.y+CURT.h)*k}:null;
+   var ok=function(c){ if(pX>c[0]-14&&pX<c[0]+tw+14&&pY>c[1]-14&&pY<c[1]+th+14) return false;
+     if(tR&&!(tR.l>c[0]+tw+2||tR.r<c[0]-2||tR.t>c[1]+th+2||tR.b<c[1]-2)) return false; return true; };
+   var c=cand.filter(ok)[0]||cand[0];
+   tp.style.left=Math.max(4,c[0])+"px"; tp.style.top=c[1]+"px"; };
   sv.addEventListener("pointerdown",function(e){setTimeout(function(){moveTip(e)},0)});
   sv.addEventListener("pointermove",function(e){setTimeout(function(){moveTip(e)},0)});
 
@@ -6999,6 +7028,14 @@ function cpAvgWrap(root){
  :root.site-p:not([data-theme="light"]) .tf svg[data-ax] circle.te.emx{fill:#FF7B7F!important;stroke:var(--card)!important}}
 /* 날짜 줄을 그래프 바로 아래로 */
 .site-p .tf svg[data-ax]+.cpfoot{margin-top:2px!important}
+</style><style id="cptabs1">
+/* 14차 : 휴대폰에서 탭 세 개를 한 줄로 (글자·간격을 화면 폭에 맞춰 줄임) */
+@media (max-width:600px){
+.site-p .tabs{flex-wrap:nowrap!important;gap:clamp(4px,1.4vw,8px)!important}
+.site-p .tabs button{flex:1 1 auto;min-width:0;white-space:nowrap!important;text-wrap:nowrap!important;
+  font-size:clamp(13px,3.85vw,16px)!important;padding:9px clamp(5px,1.9vw,11px)!important;letter-spacing:-.2px}
+.site-p .tabs .cnt{font-size:clamp(10.5px,2.9vw,12px)!important;margin-left:3px!important}
+}
 </style>
 <style id="jmpcss">
 .site-p .mcard.cpm.jmp{position:relative;outline:4px solid var(--jl);outline-offset:0}
