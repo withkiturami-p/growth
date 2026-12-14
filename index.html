@@ -6852,13 +6852,31 @@ var NS="http://www.w3.org/2000/svg", SIDE=window.CPAX_SIDE||"right";
 function mk(t,a,c){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(c)e.setAttribute("class",c);return e;}
 function fmt(v,st){var d=st<1?(st<0.1?2:1):0;return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
 function nice(x){var e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<1.5?1:f<3?2:f<7?5:10)*e;}
+/* 16차 : 12개월 그래프 아래 날짜를 분기 시작 달(1·4·7·10월)에 맞춘다 */
+function qfoot(sv){ var ft=sv.nextElementSibling; if(!ft||!ft.classList.contains("cpfoot")||ft.getAttribute("data-q"))return;
+ if(/일 추이/.test(sv.getAttribute("aria-label")||""))return;
+ var hp=sv.querySelectorAll(".hp"), n=hp.length; if(n<6||n>14)return;
+ var vb=sv.viewBox.baseVal, W=vb.width, Q=[];
+ for(var i=0;i<n;i++){ var l=hp[i].getAttribute("data-l")||"", c=hp[i].querySelector(".hd"); if(!/^\d\d\.\d\d$/.test(l)||!c)return;
+   if(/\.(01|04|07|10)$/.test(l)) Q.push([i,l,+c.getAttribute("cx")]); }
+ if(Q.length<2)return;
+ [].slice.call(ft.querySelectorAll(".cpq")).forEach(function(e){e.remove()});
+ var xg=sv.querySelector(".cpx"); if(xg) while(xg.firstChild) xg.removeChild(xg.firstChild);
+ var tb=sv.querySelector(".tb"), base=tb?+tb.getAttribute("y1"):vb.height-34;
+ Q.forEach(function(q){ var e=document.createElement("i"); e.className="cpq"; e.textContent=q[1]; e.style.left=(q[2]/W*100).toFixed(2)+"%"; e.style.transform="translate(-50%,-50%)"; ft.appendChild(e);
+   if(xg&&q[0]>0&&q[0]<n-1){ var ln=document.createElementNS("http://www.w3.org/2000/svg","line"); ln.setAttribute("x1",q[2].toFixed(1)); ln.setAttribute("x2",q[2].toFixed(1)); ln.setAttribute("y1",base); ln.setAttribute("y2",base+5); xg.appendChild(ln);} });
+ ft.setAttribute("data-q","1"); }
 /* 15차 : 끝 날짜는 지우지 않고, 보일 때마다 자리를 다시 재서 겹칠 때만 숨긴다 */
 function footFix(ft){ if(!ft||!ft.classList||!ft.classList.contains("cpfoot"))return; var fr=ft.getBoundingClientRect(); if(!fr.width)return;
+ if(ft.getAttribute("data-q")){ [].forEach.call(ft.querySelectorAll(".cpq"),function(q){ q.style.transform="translate(-50%,-50%)"; var r=q.getBoundingClientRect();
+   if(r.left<fr.left+2) q.style.transform="translate(calc(-50% + "+(fr.left+2-r.left).toFixed(1)+"px),-50%)";
+   else if(r.right>fr.right-2) q.style.transform="translate(calc(-50% - "+(r.right-fr.right+2).toFixed(1)+"px),-50%)"; }); return; }
  var qs=ft.querySelectorAll(".cpq"); if(qs.length<2)return; var lq=qs[qs.length-1];
  lq.style.transform="translate(-50%,-50%)"; lq.style.visibility="";
  var r2=lq.getBoundingClientRect(); if(r2.right>fr.right-2) lq.style.transform="translate(calc(-50% - "+(r2.right-fr.right+2).toFixed(1)+"px),-50%)";
  var a1=qs[qs.length-2].getBoundingClientRect(), a2=lq.getBoundingClientRect(); if(a2.left-a1.right<5||window.innerWidth<420) lq.style.visibility="hidden"; }  /* 좁은 휴대폰은 위·탭 그래프 모두 끝 날짜를 빼서 똑같이 (당월 알약·끝점으로 현재를 표시) */
 function ax(root){
+ Array.prototype.forEach.call(document.querySelectorAll(".tf svg[data-cp]"),qfoot);
  Array.prototype.forEach.call(document.querySelectorAll(".cpfoot"),footFix);
  Array.prototype.forEach.call((root||document).querySelectorAll(".tf svg[data-cp]"),function(sv){
   if(sv.getAttribute("data-ax"))return;
@@ -6892,7 +6910,7 @@ function ax(root){
   var yl=Array.prototype.filter.call(sv.querySelectorAll("text"),function(t){return /^20\d\d$/.test(t.textContent.trim());});
   for(var yi=1;yi<yl.length;yi++){var b0=yl[yi-1].getBoundingClientRect(),b1=yl[yi].getBoundingClientRect();if(b1.left<b0.right+4){yl[yi-1].style.display="none";}}
   /* 아래 날짜 : 분기 날짜는 언제나 남기고, 끝 날짜가 바로 앞 분기 날짜와 겹칠 때만 끝 날짜를 뺀다 */
-  footFix(sv.nextElementSibling);
+  qfoot(sv); footFix(sv.nextElementSibling);
   sv.insertBefore(g,sv.querySelector(".hp"));
   var pts=[], lnp=sv.querySelector(".tln");
   if(lnp&&lnp.getTotalLength){var tl=lnp.getTotalLength();for(var d=0;d<=tl;d+=2){var q=lnp.getPointAtLength(d);pts.push([q.x,q.y]);}}
@@ -7116,6 +7134,17 @@ function cpAvgWrap(root){
  }
  setTimeout(nav,120); document.addEventListener("click",function(){setTimeout(nav,150)}); })();
 </script>
+<style id="cpgrid17">
+/* 17차 : 가로 눈금선 B · 바닥선·날짜 눈금 B (바닥선 > 눈금선 > 배경 순서) */
+.site-p .tf svg .cpgrid line{stroke:#C8D3E0!important;opacity:1!important}
+.site-p .tf svg .tb{stroke:#93A8C0!important;stroke-width:1.3px!important}
+.site-p .tf svg .cpx line{stroke:#93A8C0!important;stroke-width:1.3px!important}
+@media (prefers-color-scheme:dark){
+ :root.site-p:not([data-theme="light"]) .tf svg .cpgrid line{stroke:#3B485C!important}
+ :root.site-p:not([data-theme="light"]) .tf svg .tb,:root.site-p:not([data-theme="light"]) .tf svg .cpx line{stroke:#62758F!important}}
+:root.site-p[data-theme="dark"] .tf svg .cpgrid line{stroke:#3B485C!important}
+:root.site-p[data-theme="dark"] .tf svg .tb,:root.site-p[data-theme="dark"] .tf svg .cpx line{stroke:#62758F!important}
+</style>
 <style id="jmpcss">
 .site-p .mcard.cpm.jmp{position:relative;outline:4px solid var(--jl);outline-offset:0}
 
