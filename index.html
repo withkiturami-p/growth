@@ -6852,7 +6852,14 @@ var NS="http://www.w3.org/2000/svg", SIDE=window.CPAX_SIDE||"right";
 function mk(t,a,c){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(c)e.setAttribute("class",c);return e;}
 function fmt(v,st){var d=st<1?(st<0.1?2:1):0;return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
 function nice(x){var e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<1.5?1:f<3?2:f<7?5:10)*e;}
+/* 15차 : 끝 날짜는 지우지 않고, 보일 때마다 자리를 다시 재서 겹칠 때만 숨긴다 */
+function footFix(ft){ if(!ft||!ft.classList||!ft.classList.contains("cpfoot"))return; var fr=ft.getBoundingClientRect(); if(!fr.width)return;
+ var qs=ft.querySelectorAll(".cpq"); if(qs.length<2)return; var lq=qs[qs.length-1];
+ lq.style.transform="translate(-50%,-50%)"; lq.style.visibility="";
+ var r2=lq.getBoundingClientRect(); if(r2.right>fr.right-2) lq.style.transform="translate(calc(-50% - "+(r2.right-fr.right+2).toFixed(1)+"px),-50%)";
+ var a1=qs[qs.length-2].getBoundingClientRect(), a2=lq.getBoundingClientRect(); if(a2.left-a1.right<5||window.innerWidth<420) lq.style.visibility="hidden"; }  /* 좁은 휴대폰은 위·탭 그래프 모두 끝 날짜를 빼서 똑같이 (당월 알약·끝점으로 현재를 표시) */
 function ax(root){
+ Array.prototype.forEach.call(document.querySelectorAll(".cpfoot"),footFix);
  Array.prototype.forEach.call((root||document).querySelectorAll(".tf svg[data-cp]"),function(sv){
   if(sv.getAttribute("data-ax"))return;
   if(!sv.getBoundingClientRect().width)return;   /* 숨은 탭의 그래프는 보일 때 그린다 */
@@ -6885,12 +6892,7 @@ function ax(root){
   var yl=Array.prototype.filter.call(sv.querySelectorAll("text"),function(t){return /^20\d\d$/.test(t.textContent.trim());});
   for(var yi=1;yi<yl.length;yi++){var b0=yl[yi-1].getBoundingClientRect(),b1=yl[yi].getBoundingClientRect();if(b1.left<b0.right+4){yl[yi-1].style.display="none";}}
   /* 아래 날짜 : 분기 날짜는 언제나 남기고, 끝 날짜가 바로 앞 분기 날짜와 겹칠 때만 끝 날짜를 뺀다 */
-  var ft=sv.nextElementSibling;
-  if(ft&&ft.classList.contains("cpfoot")){var qs=ft.querySelectorAll(".cpq");
-   if(qs.length>1){var lq=qs[qs.length-1], fr=ft.getBoundingClientRect(), r2=lq.getBoundingClientRect();
-     if(r2.right>fr.right-2){ lq.style.transform="translate(calc(-100% + "+(fr.right-r2.left-2>0?0:0)+"px),-50%)"; lq.style.transform="translate(-"+(r2.right-fr.right+4+r2.width/2)+"px,-50%)"; } }
-   qs=ft.querySelectorAll(".cpq");
-   if(qs.length>2){var a1=qs[qs.length-2].getBoundingClientRect(),a2=qs[qs.length-1].getBoundingClientRect();if(a2.left-a1.right<6)qs[qs.length-1].remove();}}
+  footFix(sv.nextElementSibling);
   sv.insertBefore(g,sv.querySelector(".hp"));
   var pts=[], lnp=sv.querySelector(".tln");
   if(lnp&&lnp.getTotalLength){var tl=lnp.getTotalLength();for(var d=0;d<=tl;d+=2){var q=lnp.getPointAtLength(d);pts.push([q.x,q.y]);}}
@@ -6913,6 +6915,17 @@ function ax(root){
    var bb=t.getBBox(), up=t.classList.contains("up");
    if(!up && bb.y+bb.height>base-1){ t.setAttribute("y",(+t.getAttribute("y")-(bb.y+bb.height-base+2)).toFixed(1)); }
    if(up && bb.y<1){ t.setAttribute("y",(+t.getAttribute("y")+(1-bb.y)).toFixed(1)); }
+  });
+  /* 15차 : 최고·최저 글자가 그래프 선에 닿으면 점 옆으로 비켜 놓는다 */
+  if(pts.length) Array.prototype.forEach.call(sv.querySelectorAll("text.tpk"),function(t){
+   var up=t.classList.contains("up"), pk=up?P[ix]:P[in_];
+   var hit=function(){var bb=t.getBBox(); if(pk.x>bb.x-6&&pk.x<bb.x+bb.width+6&&pk.y>bb.y-5&&pk.y<bb.y+bb.height+5) return true; return pts.some(function(q){return q[0]>bb.x-1&&q[0]<bb.x+bb.width+1&&q[1]>bb.y+1&&q[1]<bb.y+bb.height-1;});};
+   if(!hit())return;
+   var ox=t.getAttribute("x"), oy=t.getAttribute("y"), oa=t.getAttribute("text-anchor")||"start";
+   var tries=[["start",pk.x+8,up?pk.y+1:pk.y+12],["start",pk.x+8,up?pk.y-3:pk.y+16],["start",pk.x+9,pk.y+6],["end",pk.x-9,pk.y+6],["middle",pk.x,up?pk.y-9:pk.y+21],["start",pk.x+9,up?pk.y+18:pk.y-6],["end",pk.x-9,up?pk.y+18:pk.y-6]];
+   for(var i=0;i<tries.length;i++){ t.setAttribute("text-anchor",tries[i][0]); t.setAttribute("x",tries[i][1].toFixed(1)); t.setAttribute("y",tries[i][2].toFixed(1));
+     var bb=t.getBBox(); if(bb.x>=L+2&&bb.x+bb.width<=W-1&&bb.y>=-4&&bb.y+bb.height<=base-1&&!hit()) return; }
+   t.setAttribute("text-anchor",oa); t.setAttribute("x",ox); t.setAttribute("y",oy);
   });
   /* 당월평균 점선 이름표 */
   var rl=sv.querySelector(".cpref line");
@@ -6975,7 +6988,8 @@ function ax(root){
    /* 후보 : 위 오른쪽 → 위 왼쪽(눈금 칸 오른쪽) → 아래(날짜 줄 위) — 지금 짚은 점·값 표를 가리지 않는 첫 자리 */
    var pX=CURP?(r.left-hr.left+CURP.x*k):-999, pY=CURP?(r.top-hr.top+CURP.y*k):-999;
    var lx=r.left-hr.left+L*k+2, rxx=host.clientWidth-tw-4, mxx=(lx+rxx)/2, bt=r.top-hr.top+base*k-th-6;
-   var cand=[[rxx,top],[lx,top],[mxx,top],[rxx,bt],[lx,bt],[mxx,bt]];
+   var bb2=r.bottom-hr.top+2;
+   var cand=[[rxx,top],[lx,top],[mxx,top],[rxx,bt],[lx,bt],[mxx,bt],[rxx,bb2],[lx,bb2]];
    var tR=CURT?{l:r.left-hr.left+CURT.x*k,t:r.top-hr.top+CURT.y*k,r:r.left-hr.left+(CURT.x+CURT.w)*k,b:r.top-hr.top+(CURT.y+CURT.h)*k}:null;
    var ok=function(c){ if(pX>c[0]-14&&pX<c[0]+tw+14&&pY>c[1]-14&&pY<c[1]+th+14) return false;
      if(tR&&!(tR.l>c[0]+tw+2||tR.r<c[0]-2||tR.t>c[1]+th+2||tR.b<c[1]-2)) return false; return true; };
@@ -7037,6 +7051,71 @@ function cpAvgWrap(root){
 .site-p .tabs .cnt{font-size:clamp(10.5px,2.9vw,12px)!important;margin-left:3px!important}
 }
 </style>
+
+<style id="cpfix15">
+/* 15차 ① 휴대폰 : 맨 위 시세 4개를 옆으로 넘기는 카드로 (뉴스까지 거리 단축) */
+@media (max-width:659px){
+ .site-p #trend{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px!important;
+   scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 0 4px}
+ .site-p #trend::-webkit-scrollbar{display:none}
+ .site-p #trend>figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+ .site-p .trnav{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}
+ .site-p .trnav button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;
+   border:1px solid var(--line);background:var(--card);color:var(--mute);min-height:32px}
+ .site-p .trnav button[aria-current="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+}
+@media (min-width:660px){ .site-p .trnav{display:none} }
+/* ② 대표 소식 제목 2줄까지 · 최근 소식은 날짜 위·제목 아래 2줄 */
+.site-p .grep h3,.site-p .grep h3 a{white-space:normal!important;text-overflow:clip!important}
+.site-p .grep h3{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
+.site-p .grep h3 a{display:inline!important}
+@container (max-width:430px){
+ .site-p .gpanel .gl{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"d . n" "t t t";row-gap:2px!important;align-items:baseline}
+ .site-p .gpanel .gl .d{grid-area:d} .site-p .gpanel .gl .n{grid-area:n} .site-p .gpanel .gl .chip{display:none!important}
+ .site-p .gpanel .gl .t{grid-area:t;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ /* ③ 성장 지표 5칸 : 위 3칸 · 아래 2칸을 넓게 (빈칸 없이) */
+ .site-p .gstats{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .site-p .gstats .gs{grid-column:span 2} .site-p .gstats .gs:nth-child(n+4){grid-column:span 3}
+}
+/* ③ 연속 수상 기록 : 두 칸일 때 남는 마지막 카드는 가로 전체 */
+@media (max-width:659px){ .site-p #stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .site-p #stats>.stat:last-child:nth-child(odd){grid-column:1/-1} }
+/* 끝 날짜(당월)가 앞 분기 날짜와 붙지 않게 휴대폰에서 날짜 글자 한 단계 작게 */
+@media (max-width:430px){ .site-p .cpfoot .cpq{font-size:12.5px!important} }
+/* ④ 작은 글자 최소 12px */
+.site-p .cpchgs .cpchg{font-size:12.5px!important} .site-p .cpchgs .cpchg i{font-size:12px!important}
+.site-p .cpavg[data-ca] .ca i{font-size:12px!important}
+.site-p figure.tf.cpcard figcaption span,.site-p .mcard .u{font-size:12.5px!important}
+.site-p .cpnote,.site-p .cpnote span{font-size:12.5px!important}
+.site-p .jbadge{font-size:12px!important}
+/* ⑤ 누르는 자리 넓히기 */
+.site-p .gmore{display:inline-block;padding:8px 10px;margin:-8px -10px}
+.site-p h3 a{padding:4px 0}
+.site-p .sbh .chip.pw,.site-p #ipane p.sbf,.site-p #foot,.site-p #foot .ver{font-size:12px!important}
+.site-p button[data-c] em{font-size:11.5px!important}
+.site-p #trend figcaption span,.site-p #market .u{font-size:12.5px!important}
+.site-p #stats .sw{font-size:12px!important;white-space:normal!important;line-height:1.35}
+@media (max-width:359px){ .site-p button[data-c]{font-size:12px!important;letter-spacing:-.3px;padding-left:2px!important;padding-right:2px!important} }
+/* ⑥ 노트북 폭 : 시세 탭을 3칸으로 (남는 카드는 가운데) */
+@media (min-width:1000px) and (max-width:1279px){
+ .site-p #p-mkt .mgrid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px!important}
+ .site-p #p-mkt .mgrid>.mcard{flex:0 0 calc((100% - 24px)/3);min-width:0}
+}
+</style>
+<script>
+(function(){ function nav(){ var tr=document.getElementById("trend"); if(!tr||tr.getAttribute("data-nav"))return;
+  var fs=[].slice.call(tr.children).filter(function(e){return e.tagName==="FIGURE"}); if(fs.length<2)return; tr.setAttribute("data-nav","1");
+  var nv=document.createElement("div"); nv.className="trnav"; nv.setAttribute("role","tablist");
+  fs.forEach(function(f,i){ var cap=f.querySelector("figcaption"), ln=(cap?cap.innerText:"").split("\n").map(function(x){return x.trim()}).filter(Boolean);
+    var nl=ln.filter(function(x){return x.indexOf("·")<0&&x.length>2}); var nm=(nl[nl.length-1]||ln[0]||String(i+1)).replace(/\s*\(.*$/,"").replace("미국 달러","달러");
+    var b=document.createElement("button"); b.type="button"; b.textContent=nm; b.setAttribute("aria-current",i?"false":"true");
+    b.onclick=function(){ tr.style.scrollSnapType="none"; tr.scrollTo({left:tr.scrollLeft+f.getBoundingClientRect().left-tr.getBoundingClientRect().left,behavior:"smooth"}); clearTimeout(tr._s); tr._s=setTimeout(function(){tr.style.scrollSnapType="";},700); }; nv.appendChild(b); });
+  tr.parentNode.insertBefore(nv,tr);
+  var on=function(){ var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth+12)); [].forEach.call(nv.children,function(b,k){b.setAttribute("aria-current",k===i?"true":"false")}); };
+  tr.addEventListener("scroll",function(){ clearTimeout(tr._t); tr._t=setTimeout(on,60); },{passive:true});
+ }
+ setTimeout(nav,120); document.addEventListener("click",function(){setTimeout(nav,150)}); })();
+</script>
 <style id="jmpcss">
 .site-p .mcard.cpm.jmp{position:relative;outline:4px solid var(--jl);outline-offset:0}
 
