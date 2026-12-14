@@ -6972,7 +6972,7 @@ function ax(root){
   var rl=sv.querySelector(".cpref line");
   var bvv=+(sv.getAttribute("data-bv")||P[P.length-1].v);
   /* 점선 값이 최고·최저와 거의 같으면(그 숫자가 이미 크게 적혀 있다) 이름표를 달지 않는다 */
-  if(rl){
+  if(rl && window.CP_PILL){   /* 21차 : 당월 알약 삭제 — 점선·빈 점·아래 (현재)로 충분 */
    var ry=+rl.getAttribute("y1"), bf=sv.getAttribute("data-bf")||P[P.length-1].f;
    var lbl=/당월/.test(sv.getAttribute("data-bl")||"")?"당월평균":"현재";
    var lg=mk("g",{},"cpreflb"), tx=mk("text",{"text-anchor":"end"});
@@ -7172,10 +7172,13 @@ function cpAvgWrap(root){
 /* 18차 : 진행 중인 달 = 점선 + 빈 점 · 최고/최저 15px(숫자만 색) · 채우기 옅게 · 큰 숫자 옆 (당일) */
 .site-p .tf svg .tpv{fill:none;stroke:var(--ci-bl,#0071BE);stroke-width:2;stroke-dasharray:3 3}
 .site-p .tf svg .tpvd{fill:var(--card,#fff);stroke:var(--ci-bl,#0071BE);stroke-width:2}
-.site-p .tf svg[data-ax] text.tpk{font-size:15px!important}
+.site-p .tf svg[data-ax] text.tpk{font-size:16px!important}
 .site-p .tf svg[data-ax] text.tpk .tpc{font-size:12.5px!important;fill:#66768A!important}
 .site-p .tf svg path.tar{fill-opacity:.4!important}
-.site-p .dlab{font-size:15px;font-weight:600;color:var(--mute);margin-left:5px;letter-spacing:0;white-space:nowrap}
+.site-p .dlab{font-size:15px;font-weight:600;color:var(--mute);margin-left:3px;letter-spacing:0;white-space:nowrap}
+.site-p .vn{display:inline-flex;align-items:baseline;white-space:nowrap}
+.site-p .vn.stk,.site-p .tnow > b.stk{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.05}
+.site-p .stk .dlab{margin:3px 0 0 2px;font-size:14px}
 @media (prefers-color-scheme:dark){:root.site-p:not([data-theme="light"]) .tf svg[data-ax] text.tpk .tpc{fill:#9AA8B8!important}
  :root.site-p:not([data-theme="light"]) .tf svg .tpv,:root.site-p:not([data-theme="light"]) .tf svg .tpvd{stroke:#77ACEE}}
 :root.site-p[data-theme="dark"] .tf svg[data-ax] text.tpk .tpc{fill:#9AA8B8!important}
@@ -7183,9 +7186,19 @@ function cpAvgWrap(root){
 <script>
 (function(){ function dl(){
   [].forEach.call(document.querySelectorAll("#trend .tnow > b, #trendall .tnow > b"),function(b){ if(b.querySelector(".dlab"))return; var s=document.createElement("span"); s.className="dlab"; s.textContent="(당일)"; b.appendChild(s); });
-  [].forEach.call(document.querySelectorAll(".mcard .v"),function(v){ if(v.querySelector(".dlab"))return; var t=v.firstChild; if(!t||t.nodeType!==3||!t.textContent.trim())return; var s=document.createElement("span"); s.className="dlab"; s.textContent="(당일)"; v.insertBefore(s,t.nextSibling); });
+  [].forEach.call(document.querySelectorAll(".mcard .v"),function(v){ if(v.querySelector(".dlab"))return; var t=v.firstChild; if(!t||t.nodeType!==3||!t.textContent.trim())return;
+    var w=document.createElement("span"); w.className="vn"; v.insertBefore(w,t); w.appendChild(t); var s=document.createElement("span"); s.className="dlab"; s.textContent="(당일)"; w.appendChild(s); });
  }
- setTimeout(dl,100); document.addEventListener("click",function(){setTimeout(dl,150)}); })();
+ /* 20차 : (당일)은 숫자 바로 옆. 카드가 좁아 전일·전월 칸이 아래로 밀리면 (당일)만 숫자 밑으로 내린다 */
+ function fit(){ dl();
+  [].forEach.call(document.querySelectorAll("#trend .tnow, #trendall .tnow, .mcard.cpm .v"),function(v){
+   var el=v.querySelector(".vn")||v.querySelector(":scope > b"), ch=v.querySelector(".cpchgs"); if(!el||!ch||!v.getBoundingClientRect().width)return;
+   var wr=function(){ return ch.getBoundingClientRect().top-v.getBoundingClientRect().top>14; };
+   el.classList.remove("stk"); if(typeof cpWrapChk==="function") cpWrapChk();
+   if(wr()){ el.classList.add("stk"); if(typeof cpWrapChk==="function") cpWrapChk(); } });
+ }
+ setTimeout(fit,120); setTimeout(fit,700); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){setTimeout(fit,50)});
+ document.addEventListener("click",function(){setTimeout(fit,480)}); window.addEventListener("resize",function(){clearTimeout(window._ft);window._ft=setTimeout(fit,200)}); })();
 </script>
 
 <style id="cpg19">
