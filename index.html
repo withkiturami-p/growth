@@ -7040,11 +7040,11 @@ function ax(root){
    if(rx+w>p.x-5){ ht.textContent=num; ht.style.setProperty("font-size",(18/kk)+"px","important"); w=(ht.getComputedTextLength?ht.getComputedTextLength():num.length*12)+12/kk; rx=p.x+8; if(rx+w>W){ rx=p.x-8-w; } } /* 맨 앞 점처럼 왼쪽 칸이 모자라면 점 오른쪽에 */
    hr.setAttribute("x",rx.toFixed(1));hr.setAttribute("y",p.y-TH/2);hr.setAttribute("width",w.toFixed(1));hr.setAttribute("height",TH);hr.setAttribute("rx",6);
    ht.setAttribute("x",(rx+(w-(ht.getComputedTextLength?ht.getComputedTextLength():w-10))/2).toFixed(1));ht.setAttribute("y",p.y+1.5);hl.setAttribute("x1",(rx>p.x?p.x:rx+w).toFixed(1));
-   hc.setAttribute("cx",p.x);hc.setAttribute("cy",p.y);hz.setAttribute("visibility","visible"); calm(true,{x:rx,y:p.y-TH/2,w:w,h:TH}); CURP=p; CURT={x:rx,y:p.y-TH/2,w:w,h:TH}; footShow(p);
+   hc.setAttribute("cx",p.x);hc.setAttribute("cy",p.y);hz.setAttribute("visibility","visible"); calm(true,{x:rx,y:p.y-TH/2,w:w,h:TH}); CURP=p; CURT={x:rx,y:p.y-TH/2,w:w,h:TH}; footShow(p); posNote();
    sv.classList.toggle("cpnowh",!!p.now); if(!hvl){ hvl=mk("line",{},"cpnv"); hz.insertBefore(hvl,hz.firstChild); }
    if(p.now){ var tb1=sv.querySelector(".tb"), ch1=sv.querySelector(".hp .ch"); hvl.setAttribute("x1",p.x); hvl.setAttribute("x2",p.x); hvl.setAttribute("y1",ch1?ch1.getAttribute("y1"):16); hvl.setAttribute("y2",tb1?tb1.getAttribute("y1"):260); hvl.style.display=""; } else hvl.style.display="none"; }
   var hvl=null;
-  function hideHz(){hz.setAttribute("visibility","hidden"); calm(false,null); CURP=null; footHide(); sv.classList.remove("cpnowh");}
+  function hideHz(){hz.setAttribute("visibility","hidden"); calm(false,null); CURP=null; footHide(); sv.classList.remove("cpnowh"); posNote();}
   var CURP=null, CURT=null;
   function near(cx){var r=sv.getBoundingClientRect(),vx=(cx-r.left)/r.width*W,bi=0,bd=1e9;PH.forEach(function(p,i){var d=Math.abs(p.x-vx);if(d<bd){bd=d;bi=i}});return bi;}
   sv.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse"&&e.buttons===0&&e.pressure===0)return;show(near(e.clientX));});
@@ -7057,8 +7057,16 @@ function ax(root){
       kk2.innerHTML="기준 <b>"+lb+"</b>"; n1.querySelector(".cpv").textContent=vl; }
     var c=pe.querySelector("circle"); if(!c)return; var hr=host.getBoundingClientRect(), r=sv.getBoundingClientRect(), k=r.width/W;
     var px=r.left-hr.left+(+c.getAttribute("cx"))*k, py=r.top-hr.top+(+c.getAttribute("cy"))*k, w=nt.offsetWidth, h=nt.offsetHeight;
-    var lx=Math.max(2,Math.min(host.clientWidth-w-2,px-w/2)), ty=py-h-12; if(ty<r.top-hr.top-h*0.6) ty=py+14;
-    nt.style.right="auto"; nt.style.left=lx.toFixed(1)+"px"; nt.style.top=ty.toFixed(1)+"px"; }
+    /* 30차 : 짚는 동안 왼쪽 시세 표가 우선 — 기준 띠가 겹치면 아래로, 그래도 겹치면 옆으로, 자리가 없으면 잠시 흐리게. 최고·최저 글자도 되도록 피한다 */
+    var rel=function(el){ var b=el.getBoundingClientRect(); return {l:b.left-hr.left,t:b.top-hr.top,r:b.right-hr.left,b:b.bottom-hr.top}; };
+    var tag=(hz.getAttribute("visibility")==="visible")?rel(hz.querySelector("rect")):null, tps=tag?[]:[].map.call(sv.querySelectorAll("text.tpk"),rel); if(tag){ tag={l:tag.l-4,t:tag.t-4,r:tag.r+4,b:tag.b+4}; }
+    var ov=function(a,b){ var x=Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l)), y=Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t)); return x*y; };
+    var top0=r.top-hr.top-h*0.6, bot0=r.top-hr.top+r.height-h-2, cl=function(x){ return Math.max(2,Math.min(host.clientWidth-w-2,x)); };
+    var ys=[py-h-12,py+14], xs=[px-w/2]; if(tag){ xs.push(tag.r+6, tag.l-w-6); }
+    var best=null; xs.forEach(function(x0){ ys.forEach(function(y0){ var x=cl(x0), y=Math.max(top0,Math.min(bot0,y0)), bx={l:x,t:y,r:x+w,b:y+h};
+      var sc=(tag?ov(bx,tag)*100:0)+tps.reduce(function(a,t){return a+ov(bx,t)},0)+Math.abs(x-(px-w/2))*0.5+(y0===ys[0]?0:20);
+      if(!best||sc<best[0]) best=[sc,x,y,tag?ov(bx,tag):0]; }); });
+    nt.style.right="auto"; nt.style.left=best[1].toFixed(1)+"px"; nt.style.top=best[2].toFixed(1)+"px"; nt.style.opacity=best[3]>0?".25":""; }
   sv.addEventListener("pointerdown",function(){ setTimeout(posNote,0); });
   window.addEventListener("resize",function(){ setTimeout(posNote,60); });
   sv.addEventListener("pointerdown",function(e){ var k=near(e.clientX); if(PH[k]&&PH[k].now){ e.stopImmediatePropagation(); show(k); } },true);   /* 현재 점을 눌러도 26.11 이 기준으로 고정되지 않게 */
