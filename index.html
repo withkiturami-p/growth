@@ -7051,6 +7051,10 @@ function ax(root){
   sv.addEventListener("pointerdown",function(e){show(near(e.clientX));});
   /* 24차 : 기준 띠는 고정한 점 바로 위에 (위가 모자라면 아래) */
   function posNote(){ var host=sv.parentNode, nt=host&&host.querySelector(".cpnote"), pe=sv.querySelector(".cppin"); if(!nt||nt.hidden||!pe||pe.hasAttribute("hidden"))return;
+    /* 28차 : 아래 파란 칸과 같은 구조 — [기준 26.04 | ₩1,487 ✕] (주황 알약 + 안쪽 흰 칸) */
+    var n1=nt.querySelector(".cpn1"), nl=nt.querySelector(".cpnl"); if(n1&&nl){ var tx=(nl.textContent||"").trim(), sp=tx.indexOf(" "), lb=sp>0?tx.slice(0,sp):tx, vl=sp>0?tx.slice(sp+1):"";
+      var kk2=n1.querySelector(".cpk"); if(!kk2){ kk2=document.createElement("span"); kk2.className="cpk"; var vv=document.createElement("span"); vv.className="cpv"; var bt=n1.querySelector("button"); n1.insertBefore(kk2,bt); n1.insertBefore(vv,bt); n1.classList.add("cpn28"); }
+      kk2.innerHTML="기준 <b>"+lb+"</b>"; n1.querySelector(".cpv").textContent=vl; }
     var c=pe.querySelector("circle"); if(!c)return; var hr=host.getBoundingClientRect(), r=sv.getBoundingClientRect(), k=r.width/W;
     var px=r.left-hr.left+(+c.getAttribute("cx"))*k, py=r.top-hr.top+(+c.getAttribute("cy"))*k, w=nt.offsetWidth, h=nt.offsetHeight;
     var lx=Math.max(2,Math.min(host.clientWidth-w-2,px-w/2)), ty=py-h-12; if(ty<r.top-hr.top-h*0.6) ty=py+14;
@@ -7277,6 +7281,7 @@ function cpAvgWrap(root){
 <style id="cp24">
 /* 24차 : 기준 띠 글씨 크게 */
 .site-p .cpnote{font-size:15px!important;padding:4px 10px!important;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.site-p .cpnote span,.site-p .cpnote b,.site-p .cpnote i{font-size:15px!important}   /* 15차의 12.5px 규칙이 안쪽 글자를 덮고 있었다 */
 .site-p .cpnote .cpn1 i{width:10px!important;height:10px!important}
 .site-p .cpnote .cpn1 .cpnl{font-weight:800}
 .site-p .cpnote button{font-size:14px!important}
@@ -7288,6 +7293,18 @@ function cpAvgWrap(root){
 .site-p .tfoot .cphov b{font-size:18px!important}
 .site-p .tfoot .cphov small{font-size:14px!important}
 .site-p .tfoot .cphov em{font-size:15px!important;padding:1px 8px!important}
+</style>
+
+<style id="cp28">
+/* 28차 : 기준 띠 = 주황 알약 + 안쪽 흰 칸 (아래 파란 칸과 짝) */
+.site-p .cpnote{background:var(--ci-or,#E8892B)!important;border:0!important;border-radius:999px!important;padding:3px 6px 3px 12px!important;box-shadow:0 2px 6px rgba(160,80,0,.25)!important}
+.site-p .cpnote .cpn1.cpn28>i,.site-p .cpnote .cpn1.cpn28>.cpnl,.site-p .cpnote .cpn1.cpn28>.cpns,.site-p .cpnote .cpn1.cpn28>.cpnp{display:none!important}
+.site-p .cpnote .cpn1.cpn28{font-size:0!important;gap:6px!important;align-items:center}
+.site-p .cpnote .cpk{color:#fff!important;font-size:15px!important;font-weight:700}
+.site-p .cpnote .cpk b{color:#fff!important;font-size:15px!important;font-weight:800}
+.site-p .cpnote .cpv{background:#fff;color:#B95E10!important;border-radius:999px;padding:1px 9px;font-size:15px!important;font-weight:800;font-variant-numeric:tabular-nums}
+.site-p .cpnote .cpn1.cpn28 button{color:#fff!important;border:0!important;background:none!important;font-size:15px!important;padding:0 4px!important;margin:0!important}
+@media (prefers-color-scheme:dark){:root.site-p:not([data-theme="light"]) .cpnote .cpv{background:#2A1A0C;color:#F2B27A!important}}
 </style>
 <style id="jmpcss">
 .site-p .mcard.cpm.jmp{position:relative;outline:4px solid var(--jl);outline-offset:0}
